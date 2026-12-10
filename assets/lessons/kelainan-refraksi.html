@@ -989,6 +989,45 @@
         height: 260px;
       }
     }
+
+    /* Tata letak layar lebar: simulator dan gambar normal muat dalam satu layar tanpa menggulir */
+    @media (min-width: 1000px) {
+      .container { padding: 12px 18px 24px; }
+      .hero-header { display: none; }
+      .stepper-card { padding: 6px 10px; margin-bottom: 8px; }
+      .stepper-top { display: none; }
+      .stage-hint { display: none; }
+      .progress-track { display: none; }
+      .step-pill { padding: 5px 6px; flex-direction: row; justify-content: center; gap: 6px; }
+      .story-card { padding: 10px 14px; }
+      .story-header {
+        display: grid;
+        grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.6fr);
+        column-gap: 16px;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .story-badge { margin-bottom: 4px; }
+      .story-title { grid-column: 1; margin: 0; font-size: 1.2em; }
+      .story-narration { grid-column: 2; grid-row: 1 / span 2; padding: 10px 14px; font-size: 0.95em; }
+      .simulator-area { margin-top: 0; }
+      .visuals-stack {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+        gap: 12px;
+        align-items: start;
+      }
+      .head-to-head-wrap { gap: 10px; }
+      .panel-header { padding: 6px 12px; }
+      .vision-canvas { height: clamp(140px, calc((100dvh - 440px) / 2), 250px); }
+      .eye-canvas { height: clamp(130px, calc(100dvh - 600px), 260px); }
+      body.mode-low-vision .vision-canvas { height: clamp(170px, calc((100dvh - 400px) / 2), 280px); }
+      body.mode-low-vision .eye-canvas { height: clamp(170px, calc(100dvh - 540px), 290px); }
+      .visuals-stack > .controls-panel { grid-column: 2; grid-row: 1; }
+      .visuals-stack > .head-to-head-wrap { grid-column: 1; grid-row: 1 / span 2; }
+      .visuals-stack > .panel-box { grid-column: 2; grid-row: 2; }
+      .controls-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
