@@ -35,7 +35,9 @@ Materi berlabel “Materi contoh” masih berupa contoh untuk ditinjau dokter se
 
 - `index.html`: struktur, metadata, dan konten halaman.
 - `styles.css`: desain responsif dan aksesibilitas dasar.
-- `app.js`: daftar contoh materi, pencarian, filter, dan pembaca materi.
+- `app.js`: pencarian, filter, dan navigasi beranda.
+- `shared.js`: daftar materi dan ikon (dipakai beranda dan halaman materi).
+- `lesson.html` + `lesson.js`: halaman materi layar penuh, dibuka lewat `/lesson.html?id=<id-materi>`.
 - `scripts/`: build statis dan server lokal.
 - `assets/lessons/`: HTML Floaters & PVD dan CSS Tailwind lokal.
 
