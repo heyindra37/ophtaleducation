@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silau, Berpendar, &amp; Gelap Saat Berkendara Malam — Edukasi Kesehatan Mata</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eaf0f6;
+      --bg-stage: #0f172a;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --border-width: 1.5px;
+
+      --primary: #0f5c75;
+      --primary-hover: #0b475b;
+      --primary-soft: #e0f2f7;
+      --primary-text: #ffffff;
+
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-border: #d97706;
+
+      --danger-bg: #fef2f2;
+      --danger-border: #b91c1c;
+      --danger-title: #991b1b;
+      --danger-text: #450a0a;
+
+      --badge-bg: #0f5c75;
+      --badge-text: #ffffff;
+
+      --font-size-base: 18px;
+      --line-height-base: 1.65;
+      --btn-min-h: 48px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 6px 24px rgba(15, 23, 42, 0.06);
+      --focus-ring: 0 0 0 3px rgba(15, 92, 117, 0.35);
+    }
+
+    /* Mode Buta Warna (Okabe-Ito: Biru Tua #0072B2, Oranye #E69F00, Biru Langit #56B4E9, Hitam/Putih) */
+    html[data-colorblind="true"] {
+      --primary: #0072b2;
+      --primary-hover: #005485;
+      --primary-soft: #e6f3fa;
+      --primary-text: #ffffff;
+
+      --accent: #8a5a00;
+      --accent-soft: #fff5db;
+      --accent-border: #e69f00;
+
+      --danger-bg: #fff7e0;
+      --danger-border: #0072b2;
+      --danger-title: #004c77;
+      --danger-text: #111827;
+
+      --badge-bg: #0072b2;
+      --badge-text: #ffffff;
+      --focus-ring: 0 0 0 3px rgba(0, 114, 178, 0.45);
+    }
+
+    /* Mode Ramah Low Vision (Teks 22-26px, Kontras Ekstra Tinggi, Border Tebal) */
+    html[data-low-vision="true"] {
+      --bg-page: #0a0d12;
+      --bg-surface: #141923;
+      --bg-subtle: #1e2636;
+      --bg-stage: #05070b;
+      --text-main: #fffde7;
+      --text-muted: #e2e8f0;
+      --border-color: #facc15;
+      --border-width: 3px;
+
+      --primary: #facc15;
+      --primary-hover: #fde047;
+      --primary-soft: #26220e;
+      --primary-text: #0a0d12;
+
+      --accent: #fde047;
+      --accent-soft: #1f1c0d;
+      --accent-border: #facc15;
+
+      --danger-bg: #1c1408;
+      --danger-border: #facc15;
+      --danger-title: #fde047;
+      --danger-text: #ffffff;
+
+      --badge-bg: #facc15;
+      --badge-text: #0a0d12;
+
+      --font-size-base: 23px;
+      --line-height-base: 1.75;
+      --btn-min-h: 58px;
+      --shadow-card: none;
+      --focus-ring: 0 0 0 4px rgba(250, 204, 21, 0.6);
+    }
+
+    /* Gabungan Low Vision + Buta Warna */
+    html[data-low-vision="true"][data-colorblind="true"] {
+      --border-color: #56b4e9;
+      --primary: #e69f00;
+      --primary-hover: #f5b31a;
+      --primary-soft: #102433;
+      --primary-text: #0a0d12;
+      --accent: #56b4e9;
+      --accent-soft: #0e202e;
+      --accent-border: #56b4e9;
+      --danger-bg: #0e1d2b;
+      --danger-border: #e69f00;
+      --danger-title: #e69f00;
+      --danger-text: #ffffff;
+      --badge-bg: #e69f00;
+      --badge-text: #0a0d12;
+      --focus-ring: 0 0 0 4px rgba(86, 180, 233, 0.65);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--font-size-base);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: var(--line-height-base);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a, button {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--bg-surface);
+      border-bottom: var(--border-width) solid var(--border-color);
+      padding: 16px 0 20px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: var(--btn-min-h);
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      border: var(--border-width) solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .back-btn:hover {
+      background-color: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: var(--border-width) solid var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .site-title {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      line-height: 1.28;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    .site-subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 72ch;
+    }
+
+    /* Sticky Accessibility Bar */
+    .a11y-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-surface);
+      border-bottom: var(--border-width) solid var(--border-color);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      padding: 10px 0;
+    }
+
+    .a11y-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .toggle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: var(--btn-min-h);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: var(--border-width) solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.88rem;
+      line-height: 1.3;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .toggle-label-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toggle-sub {
+      font-size: 0.76rem;
+      font-weight: 500;
+      opacity: 0.88;
+    }
+
+    .toggle-switch {
+      flex-shrink: 0;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background-color: rgba(100, 116, 139, 0.45);
+      position: relative;
+      transition: background-color 0.3s ease;
+      border: 1.5px solid currentColor;
+    }
+
+    .toggle-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      transition: transform 0.3s ease;
+    }
+
+    .toggle-btn[aria-pressed="true"] .toggle-switch {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    html[data-low-vision="true"] .toggle-btn[aria-pressed="true"] .toggle-switch::after {
+      background-color: #0a0d12;
+    }
+
+    .toggle-btn[aria-pressed="true"] .toggle-switch::after {
+      transform: translateX(20px);
+    }
+
+    /* Main Content */
+    main {
+      padding: 24px 0 40px;
+    }
+
+    /* Segment Tabs */
+    .segment-section {
+      margin-bottom: 22px;
+    }
+
+    .segment-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .segment-tab {
+      min-height: var(--btn-min-h);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: var(--border-width) solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .segment-tab:hover {
+      border-color: var(--primary);
+    }
+
+    .segment-tab[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .segment-banner {
+      background-color: var(--bg-surface);
+      border: var(--border-width) solid var(--border-color);
+      border-left: 6px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .segment-banner p {
+      margin: 0;
+      flex: 1 1 320px;
+    }
+
+    .quick-jump-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-jump-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: var(--border-width) solid var(--primary);
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .quick-jump-btn:hover {
+      background-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    /* Story Player Progress */
+    .story-card {
+      background-color: var(--bg-surface);
+      border: var(--border-width) solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-header {
+      padding: 18px 22px 14px;
+      border-bottom: var(--border-width) solid var(--border-color);
+      background-color: var(--bg-subtle);
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .step-counter {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+      letter-spacing: 0.01em;
+    }
+
+    .swipe-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--border-color);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 14.28%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    .step-dots {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .step-dot {
+      position: relative;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: var(--border-width) solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .step-dot:hover {
+      border-color: var(--primary);
+    }
+
+    .step-dot[aria-current="step"] {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .step-dot.highlight-lansia {
+      border-color: var(--accent-border);
+      border-style: dashed;
+      border-width: 2.5px;
+    }
+
+    .step-dot.highlight-lansia::after {
+      content: "★";
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    .step-dot[aria-current="step"].highlight-lansia::after {
+      color: var(--primary-text);
+    }
+
+    /* Visual Canvas Stage */
+    .stage-wrapper {
+      padding: 18px 22px;
+      background-color: var(--bg-stage);
+      border-bottom: var(--border-width) solid var(--border-color);
+    }
+
+    .stage-canvas-box {
+      width: 100%;
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: #0b1220;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+    }
+
+    html[data-low-vision="true"] .stage-canvas-box {
+      border: 3px solid var(--border-color);
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+    }
+
+    .stage-canvas {
+      display: block;
+      width: 100%;
+      height: 290px;
+    }
+
+    .stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      justify-content: center;
+    }
+
+    .stage-ctrl-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .stage-ctrl-btn:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      border-color: #ffffff;
+    }
+
+    .stage-ctrl-btn[aria-pressed="true"] {
+      background-color: #38bdf8;
+      color: #0b1220;
+      border-color: #38bdf8;
+    }
+
+    html[data-colorblind="true"] .stage-ctrl-btn[aria-pressed="true"] {
+      background-color: #e69f00;
+      color: #0b1220;
+      border-color: #e69f00;
+    }
+
+    html[data-low-vision="true"] .stage-ctrl-btn {
+      min-height: 54px;
+      border-width: 3px;
+      border-color: #facc15;
+      color: #ffffff;
+    }
+
+    html[data-low-vision="true"] .stage-ctrl-btn[aria-pressed="true"] {
+      background-color: #facc15;
+      color: #0a0d12;
+      border-color: #facc15;
+    }
+
+    html[data-low-vision="true"][data-colorblind="true"] .stage-ctrl-btn {
+      border-color: #56b4e9;
+    }
+
+    html[data-low-vision="true"][data-colorblind="true"] .stage-ctrl-btn[aria-pressed="true"] {
+      background-color: #e69f00;
+      color: #0a0d12;
+      border-color: #e69f00;
+    }
+
+    .stage-caption {
+      margin: 12px 0 0;
+      text-align: center;
+      color: #e2e8f0;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    /* Story Body */
+    .story-body {
+      padding: 22px 24px;
+    }
+
+    .story-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .story-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .story-badge.badge-priority {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 2px dashed var(--accent-border);
+    }
+
+    .story-title {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      line-height: 1.3;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .story-text {
+      margin: 0;
+      font-size: 1.04rem;
+      line-height: var(--line-height-base);
+      color: var(--text-main);
+    }
+
+    /* Story Navigation Footer */
+    .story-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 16px 24px 22px;
+      border-top: var(--border-width) solid var(--border-color);
+      background-color: var(--bg-subtle);
+    }
+
+    .nav-btn {
+      min-height: var(--btn-min-h);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: var(--border-width) solid var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .nav-btn.prev-btn {
+      background-color: var(--bg-surface);
+      color: var(--primary);
+    }
+
+    .nav-btn.prev-btn:hover:not(:disabled) {
+      background-color: var(--primary-soft);
+    }
+
+    .nav-btn.next-btn {
+      background-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .nav-btn.next-btn:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* Family / Nakes Spoken Guide Box */
+    .family-guide {
+      background-color: var(--accent-soft);
+      border: var(--border-width) solid var(--accent-border);
+      border-left: 7px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      transition: box-shadow 0.3s ease, border-width 0.3s ease;
+    }
+
+    .family-guide.lansia-emphasis {
+      border-width: 3px;
+      box-shadow: 0 6px 20px rgba(217, 119, 6, 0.16);
+    }
+
+    .family-guide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .family-guide-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .family-toggle-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--accent-border);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .family-quote {
+      margin: 12px 0 0;
+      padding: 14px 16px;
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-md);
+      border: 1.5px dashed var(--accent-border);
+      font-size: 1.02rem;
+      font-style: italic;
+      color: var(--text-main);
+      line-height: var(--line-height-base);
+    }
+
+    .family-guide[data-collapsed="true"] .family-quote {
+      display: none;
+    }
+
+    /* FAQ Accordion */
+    .section-block {
+      margin-bottom: 28px;
+    }
+
+    .section-heading {
+      margin: 0 0 14px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background-color: var(--bg-surface);
+      border: var(--border-width) solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      min-height: var(--btn-min-h);
+      padding: 14px 18px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-trigger:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .faq-chevron {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-color);
+      font-size: 0.9rem;
+      font-weight: 800;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-trigger[aria-expanded="true"] .faq-chevron {
+      transform: rotate(180deg);
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .faq-panel {
+      padding: 0 18px 16px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 12px;
+    }
+
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    /* Red Flags Box */
+    .red-flags-box {
+      background-color: var(--danger-bg);
+      border: 3px solid var(--danger-border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 32px;
+    }
+
+    html[data-colorblind="true"] .red-flags-box {
+      border-style: dashed;
+      border-width: 4px;
+    }
+
+    .red-flags-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .red-flags-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--danger-title);
+      line-height: 1.35;
+    }
+
+    .red-flags-list {
+      margin: 0;
+      padding-left: 22px;
+      color: var(--danger-text);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .red-flags-list li {
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: var(--border-width) solid var(--border-color);
+      padding: 24px 0 32px;
+      text-align: center;
+    }
+
+    .doctor-name {
+      margin: 0 0 4px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .doctor-role {
+      margin: 0 0 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+
+    .disclaimer {
+      margin: 0 auto;
+      max-width: 66ch;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 720px) {
+      .a11y-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .segment-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .stage-wrapper {
+        padding: 14px;
+      }
+
+      .stage-canvas {
+        height: 240px;
+      }
+
+      .story-body {
+        padding: 18px 16px;
+      }
+
+      .story-nav {
+        padding: 14px 16px 18px;
+      }
+
+      .progress-header {
+        padding: 14px 16px 12px;
+      }
+
+      .step-dots {
+        gap: 4px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .site-title {
+        font-size: 1.32rem;
+      }
+
+      .nav-btn {
+        font-size: 0.92rem;
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- A. HEADER & NAVIGASI ATAS -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a href="index.html" class="back-btn" aria-label="Kembali ke Menu Utama">
+          <span aria-hidden="true">&larr;</span> Kembali ke Menu Utama
+        </a>
+        <span class="mode-pill" id="active-mode-indicator">Mode: Istilah Awam</span>
+      </div>
+      <h1 class="site-title">Silau, Berpendar, &amp; Gelap Saat Berkendara Malam</h1>
+      <p class="site-subtitle">Panduan visual interaktif untuk memahami penyebab, pemeriksaan dokter mata, dan tanda bahaya keluhan penglihatan di malam hari.</p>
+    </div>
+  </header>
+
+  <!-- B. PANEL 3 TOGGLE AKSESIBILITAS & MODE BAHASA (STICKY) -->
+  <nav class="a11y-bar" aria-label="Pengaturan Aksesibilitas dan Bahasa">
+    <div class="container">
+      <div class="a11y-grid">
+        <button type="button" class="toggle-btn" id="toggle-medical" aria-pressed="false">
+          <span class="toggle-label-group">
+            <span>Istilah Awam / Medis</span>
+            <span class="toggle-sub" id="label-medical-state">Aktif: Istilah Awam</span>
+          </span>
+          <span class="toggle-switch" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="toggle-btn" id="toggle-lowvision" aria-pressed="false">
+          <span class="toggle-label-group">
+            <span>Ramah Low Vision</span>
+            <span class="toggle-sub" id="label-lv-state">Teks besar &amp; kontras tinggi</span>
+          </span>
+          <span class="toggle-switch" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="toggle-btn" id="toggle-colorblind" aria-pressed="false">
+          <span class="toggle-label-group">
+            <span>Mode Buta Warna</span>
+            <span class="toggle-sub" id="label-cb-state">Palet biru-oranye &amp; pola</span>
+          </span>
+          <span class="toggle-switch" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- C. TAB SEGMEN USIA (2 TAB) -->
+    <section class="segment-section" aria-label="Pilihan Segmen Usia">
+      <div class="segment-tabs" role="tablist">
+        <button type="button" class="segment-tab" id="tab-dewasa" role="tab" aria-selected="true" aria-controls="segment-info">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="7" rx="2"/>
+            <path d="M5 11l2-5h10l2 5"/>
+            <circle cx="7.5" cy="18" r="1.5"/>
+            <circle cx="16.5" cy="18" r="1.5"/>
+          </svg>
+          <span>Dewasa (Pengemudi Aktif)</span>
+        </button>
+
+        <button type="button" class="segment-tab" id="tab-lansia" role="tab" aria-selected="false" aria-controls="segment-info">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="7" r="3"/>
+            <path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+            <circle cx="17" cy="9" r="2.5"/>
+            <path d="M17 14a4 4 0 0 1 4 4v2"/>
+          </svg>
+          <span>Lansia &amp; Keluarga</span>
+        </button>
+      </div>
+
+      <div class="segment-banner" id="segment-info" role="tabpanel">
+        <p id="segment-desc">
+          <strong>Fokus Pengemudi Dewasa:</strong> Menyoroti kelelahan visual malam, mata silinder, mata kering, efek aberasi sferis saat pupil melebar, dan perubahan kornea pasca-LASIK/PRK.
+        </p>
+        <div class="quick-jump-group" id="segment-jumps">
+          <button type="button" class="quick-jump-btn" data-jump-step="1">Lihat Pupil Malam (Tahap 2)</button>
+          <button type="button" class="quick-jump-btn" data-jump-step="2">Penyebab Optik (Tahap 3)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. PEMUTAR CERITA VISUAL BERTAHAP (STEP-BY-STEP STORY PLAYER) -->
+    <section class="story-card" id="story-card" aria-label="Pemutar Cerita Visual Bertahap">
+      <div class="progress-header">
+        <div class="progress-top">
+          <span class="step-counter" id="step-counter">Tahap 1 dari 7</span>
+          <span class="swipe-hint">Geser kiri/kanan atau gunakan panah keyboard</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="step-dots" id="step-dots" role="navigation" aria-label="Navigasi Tahap Cerita">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+      </div>
+
+      <!-- Kanvas Visual Interaktif -->
+      <div class="stage-wrapper">
+        <div class="stage-canvas-box" id="stage-canvas-box">
+          <!-- Visual SVG / Canvas dirender di sini -->
+        </div>
+        <div class="stage-controls" id="stage-controls" aria-label="Kontrol Simulasi Visual">
+          <!-- Tombol interaktif khusus tiap babak -->
+        </div>
+        <p class="stage-caption" id="stage-caption"></p>
+      </div>
+
+      <!-- Narasi Utama -->
+      <div class="story-body">
+        <div class="story-badges" id="story-badges"></div>
+        <h2 class="story-title" id="story-title"></h2>
+        <p class="story-text" id="story-text"></p>
+      </div>
+
+      <!-- Tombol Navigasi Besar -->
+      <div class="story-nav">
+        <button type="button" class="nav-btn prev-btn" id="btn-prev">
+          <span aria-hidden="true">&larr;</span> Sebelumnya
+        </button>
+        <button type="button" class="nav-btn next-btn" id="btn-next">
+          Lanjut <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- E. KOTAK PANDUAN BICARA UNTUK KELUARGA / NAKES -->
+    <section class="family-guide" id="family-guide" data-collapsed="false" aria-label="Panduan Bicara untuk Keluarga dan Tenaga Kesehatan">
+      <div class="family-guide-header">
+        <h2 class="family-guide-title">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Panduan Bicara untuk Keluarga / Nakes (Tahap <span id="family-step-num">1</span>)</span>
+        </h2>
+        <button type="button" class="family-toggle-btn" id="family-toggle-btn" aria-expanded="true">
+          Sembunyikan
+        </button>
+      </div>
+      <blockquote class="family-quote" id="family-quote"></blockquote>
+    </section>
+
+    <!-- F. BAGIAN TANYA JAWAB CEPAT (FAQ PASIEN & KELUARGA - ACCORDION) -->
+    <section class="section-block" aria-labelledby="faq-heading">
+      <h2 class="section-heading" id="faq-heading">Tanya Jawab Cepat Pasien &amp; Keluarga</h2>
+      <div class="faq-list" id="faq-list">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- G. BOX TANDA BAHAYA (RED FLAGS) KHUSUS -->
+    <section class="red-flags-box" aria-labelledby="redflags-heading">
+      <div class="red-flags-header">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--danger-title)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <h2 class="red-flags-title" id="redflags-heading">
+          TANDA BAHAYA: Kapan Harus Segera Menepi &amp; ke Dokter Mata / IGD?
+        </h2>
+      </div>
+      <ul class="red-flags-list">
+        <li>Muncul lingkaran pelangi di sekitar lampu disertai nyeri mata hebat, mata merah, sakit kepala, atau mual/muntah (curiga serangan glaukoma sudut tertutup akut).</li>
+        <li>Pandangan mendadak gelap pada satu atau kedua mata meski hanya sesaat.</li>
+        <li>Muncul kilatan cahaya baru, bintik melayang (floaters) mendadak banyak, atau bayangan seperti tirai hitam — terutama bila baru menjalani laser kapsulotomi (Nd:YAG) pasca-operasi katarak.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- H. FOOTER / WATERMARK DOKTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="doctor-name">Disusun oleh: dr. Muhammad Indra, Sp.M, M.Ked.Klin</p>
+      <p class="doctor-role">Dokter Spesialis Mata — Edukasi Kesehatan Mata Pasien</p>
+      <p class="disclaimer">Materi ini bertujuan untuk edukasi pasien dan keluarga, bukan pengganti pemeriksaan langsung oleh dokter spesialis mata.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =======================================================
+         DATA NASKAH 7 BABAK & 5 FAQ
+      ======================================================= */
+      const STEPS = [
+        {
+          id: 1,
+          shortLabel: "3 Keluhan",
+          titleAwam: "Mengenal 3 Keluhan Saat Berkendara Malam",
+          titleMedis: "Spektrum Keluhan Penglihatan Malam (Glare, Halos, & Nyctalopia)",
+          textAwam: "Saat menyetir malam, mata bisa mengalami tiga gangguan: silau (lampu menyebar luas), berpendar (muncul cincin cahaya atau garis bintang di sekitar lampu), dan gelap mendadak (jalan sulit terlihat atau lama pulih setelah tersorot lampu).",
+          textMedis: "Keluhan penglihatan malam meliputi glare (hamburan cahaya intraokular yang menurunkan sensitivitas kontras), halos dan starbursts (difraksi atau aberasi optik di sekitar sumber cahaya titik), serta nyctalopia, prolonged photostress recovery, atau transient visual loss.",
+          familyGuide: "“Pak/Bu, keluhan waktu melihat lampu malam itu beda-beda rasanya. Ada yang terasa menyebar silau sekali, ada yang seperti muncul cincin cahaya di sekeliling lampu, dan ada juga yang bikin jalanan mendadak terasa gelap.”"
+        },
+        {
+          id: 2,
+          shortLabel: "Pupil Malam",
+          titleAwam: "Kenapa Siang Normal, Tapi Malam Bermasalah?",
+          titleMedis: "Dilatasi Pupil Skotopik & Positive Spherical Aberration",
+          textAwam: "Saat gelap, bukaan hitam mata (pupil) otomatis melebar agar lebih banyak cahaya masuk. Namun, cahaya dari pinggiran lensa membias berbeda dari cahaya tengah — efek ini disebut aberasi sferis. Akibatnya, titik lampu tidak jatuh di satu titik tajam, melainkan melebar menjadi pendaran.",
+          textMedis: "Pada kondisi mesopik/skotopik, dilatasi pupil (lebih dari 4–5 mm) mengekspos zona perifer kornea dan lensa sehingga positive spherical aberration meningkat bermakna. Sinar perifer terfokus anterior terhadap sinar paraksial, melebarkan point spread function (PSF), memicu night myopia, menurunkan kontras, dan menimbulkan glare serta halos.",
+          familyGuide: "“Wajar kalau siang terasa jelas tapi malam mulai pendar. Waktu gelap, bukaan mata kita melebar seperti bukaan kamera. Sayangnya, cahaya yang masuk dari pinggir sering tidak kumpul di satu titik yang sama, sehingga lampu kendaraan tampak melebar.”"
+        },
+        {
+          id: 3,
+          shortLabel: "Optik",
+          titleAwam: "Penyebab Optik yang Sering Terjadi",
+          titleMedis: "Diagnosis Banding Optik (Astigmatisme, Dry Eye, & Pasca-Keratorefraktif)",
+          textAwam: "Pendaran lampu malam sering dipicu oleh mata silinder yang belum dikoreksi, permukaan mata kering seperti kaca depan mobil yang kotor, atau efek aberasi sferis pada pupil lebar dan kornea pasca-operasi laser (LASIK/PRK).",
+          textMedis: "Diagnosis banding optik meliputi astigmatisme tidak terkoreksi, dry eye disease (instabilitas tear film), keratokonus (peningkatan coma dan spherical aberration), serta higher-order aberrations pasca-bedah keratorefraktif (kornea oblate dengan zona optik lebih kecil dari diameter pupil skotopik).",
+          familyGuide: "“Sering kali penyebabnya masih dari bagian depan mata, misalnya butuh kacamata silinder, mata terlalu kering, atau sifat pantulan kornea saat malam. Semua ini bisa diukur dan dibantu solusinya oleh dokter mata.”"
+        },
+        {
+          id: 4,
+          shortLabel: "Penyakit Mata",
+          titleAwam: "Penyakit Mata yang Harus Diwaspadai",
+          titleMedis: "Diagnosis Banding Patologis (PSC, Glaukoma Sudut Tertutup, & Retina)",
+          textAwam: "Waspadai tiga kondisi medis di balik keluhan malam: katarak (lensa keruh sehingga lampu mobil terasa sangat menyilaukan), glaukoma sudut tertutup (tekanan bola mata naik saat gelap hingga muncul cincin pelangi dan berkabut), serta gangguan retina atau saraf mata yang membuat adaptasi gelap terganggu.",
+          textMedis: "Diagnosis banding patologis mencakup posterior subcapsular cataract (PSC) yang memicu Mie scattering berat, intermittent atau acute primary angle closure akibat blok pupil di kondisi gelap (edema epitel kornea menimbulkan halos pelangi dan lonjakan TIO), serta disfungsi sel batang retina (nyctalopia), kelainan makula (prolonged photostress recovery), dan papiledema.",
+          familyGuide: "“Yang penting kita pastikan, silau dan gelap ini bukan karena lensa mulai keruh seperti katarak, bukan karena tekanan bola mata mendadak naik, dan bukan karena saraf retina di belakang mata sedang terganggu.”"
+        },
+        {
+          id: 5,
+          shortLabel: "Pasca-Katarak",
+          titleAwam: "Khusus Pasca-Operasi Katarak (Selaput Keruh & Lensa Multifokal)",
+          titleMedis: "Pseudofakia: Posterior Capsular Opacification (PCO) & IOL Multifokal",
+          textAwam: "Sudah operasi katarak tapi masih silau atau muncul cincin lampu di malam hari? Dua penyebab terseringnya adalah selaput penyangga di belakang lensa tanam mulai keruh (bukan katarak tumbuh lagi, dan bisa dibersihkan cepat tanpa bedah dengan laser di poli), atau efek cincin cahaya lensa tanam multifokal yang umumnya berkurang seiring otak beradaptasi.",
+          textMedis: "Pada pasien pseudofakia, glare dan halos malam hari tersering disebabkan oleh posterior capsular opacification (PCO) akibat proliferasi atau fibrosis sel epitel lensa pada kapsul posterior (ditangani dengan Nd:YAG laser posterior capsulotomy, angka keberhasilan lebih dari 95%), serta positive dysphotopsia pada IOL multifokal atau tepi square-edge yang umumnya membaik melalui neuroadaptasi.",
+          familyGuide: "“Pak/Bu, kalau setelah operasi katarak mata terasa silau lagi saat malam, tenang dulu — kataraknya tidak tumbuh lagi. Biasanya selaput tipis tempat dudukan lensa di belakangnya saja yang mulai berembun, dan itu bisa dibersihkan cepat dengan sinar laser tanpa operasi ulang. Kalau memakai lensa multifokal, cincin cahaya di sekitar lampu juga wajar di awal dan biasanya pelan-pelan berkurang saat otak mulai terbiasa.”"
+        },
+        {
+          id: 6,
+          shortLabel: "Pemeriksaan",
+          titleAwam: "Pemeriksaan Dokter Mata & Mitos Kacamata Kuning",
+          titleMedis: "Alur Evaluasi Klinis Oftalmologi & Bukti Lensa Kuning",
+          textAwam: "Dokter mata akan mencari penyebab pastinya lewat tes tajam penglihatan dan lubang kecil (pinhole), pemeriksaan kornea serta lensa atau lensa tanam dengan lampu celah, pengukuran tekanan bola mata, dan pemeriksaan retina. Hindari mengandalkan kacamata lensa kuning yang dijual bebas karena terbukti tidak menajamkan penglihatan malam.",
+          textMedis: "Penegakan diagnosis meliputi refraksi dan tes pinhole (membedakan kelainan media refraksi vs neuropati optik/retina), biomikroskopi slit-lamp (pewarnaan tear film, retroiluminasi untuk PSC/PCO, sentrasi IOL, kedalaman bilik mata depan), tonometri dan gonioskopi, serta funduskopi/OCT atau aberometri kornea bila terindikasi. Lensa kuning tidak terbukti memperbaiki deteksi objek malam hari (JAMA Ophthalmology, 2019).",
+          familyGuide: "“Jangan asal beli kacamata kuning anti-silau di luar ya, Pak/Bu, karena menurut penelitian justru bisa bikin jalanan makin redup. Lebih aman diperiksa langsung ke dokter mata supaya ketemu penyebab pastinya.”"
+        },
+        {
+          id: 7,
+          shortLabel: "Tanda Bahaya",
+          titleAwam: "Tanda Bahaya & Keselamatan Berkendara Malam",
+          titleMedis: "Red Flags Gawat Darurat Oftalmologi & Edukasi Keselamatan Mengemudi",
+          textAwam: "Segera menepi dan periksa ke dokter mata atau IGD bila silau disertai cincin pelangi dengan nyeri mata hebat, mata merah, sakit kepala, atau mual; pandangan gelap mendadak; atau muncul kilatan cahaya dan tirai hitam (termasuk setelah laser pasca-katarak). Demi keselamatan, hindari menyetir sendiri di malam hari bila keluhan sering mengganggu.",
+          textMedis: "Red flags gawat darurat meliputi kecurigaan acute primary angle closure (halo pelangi, nyeri okular, injeksi siliar, visus turun mendadak, mual/muntah), transient visual loss atau oklusi vaskular retina, serta ablasio retina (fotopsia, floaters masif, defek lapang pandang seperti tirai, termasuk pasca-Nd:YAG capsulotomy). Anjurkan penghentian sementara mengemudi malam pada pasien dengan penurunan sensitivitas kontras berat.",
+          familyGuide: "“Kalau suatu saat melihat cincin pelangi di lampu sambil mata terasa nyeri cekot-cekot, merah, atau mual, jangan dipaksa lanjut menyetir ya. Langsung menepi dan segera ke dokter mata. Untuk sementara, kalau malam biar keluarga saja yang antar.”"
+        }
+      ];
+
+      const FAQS = [
+        {
+          q: "Apakah kacamata lensa kuning 'anti-silau' bisa membantu saat menyetir malam?",
+          a: "Tidak. Penelitian (JAMA Ophthalmology) menunjukkan lensa kuning tidak menajamkan penglihatan malam maupun mengurangi silau lampu, justru mengurangi cahaya yang masuk ke mata."
+        },
+        {
+          q: "Kenapa siang hari pandangan terasa normal, tapi malam hari langsung berpendar?",
+          a: "Di tempat gelap pupil melebar otomatis sehingga efek aberasi sferis (pembiasan sinar pinggir) dan kekeruhan lensa ringan jauh lebih terasa dibanding saat pupil mengecil di siang hari."
+        },
+        {
+          q: "Saya sudah operasi katarak, kok sekarang silau dan buram lagi — apakah kataraknya tumbuh lagi?",
+          a: "Katarak tidak tumbuh kembali. Umumnya selaput tipis di belakang lensa tanam (kapsul posterior) mulai keruh (PCO) dan dapat dibersihkan cepat tanpa bedah dengan sinar laser Nd:YAG di poli mata."
+        },
+        {
+          q: "Apakah silau malam pasti cuma karena mata silinder?",
+          a: "Tidak selalu. Selain silinder dan mata kering, silau malam bisa berasal dari katarak, tekanan bola mata naik (glaukoma sudut tertutup), atau gangguan retina."
+        },
+        {
+          q: "Kapan keluarga sebaiknya mulai membatasi orangtua lansia menyetir sendiri di malam hari?",
+          a: "Bila orangtua mulai sering salah memperkirakan jarak mobil lawan, lama pulih setelah terkena lampu sorot, atau sering menghindari jalanan gelap, sebaiknya dampingi saat malam hingga pemeriksaan mata tuntas."
+        }
+      ];
+
+      /* =======================================================
+         STATE APLIKASI
+      ======================================================= */
+      const state = {
+        step: 0, // 0..6
+        medicalMode: false,
+        lowVision: false,
+        colorblind: false,
+        segment: "dewasa", // "dewasa" | "lansia"
+        familyCollapsed: false,
+        // Sub-state interaktif per babak
+        s1Mode: "glare",       // "glare" | "halo" | "dark"
+        s2Mode: "night",       // "day" | "night"
+        s3Card: "dryeye",      // "dryeye" | "astigmatism" | "lasik"
+        s4Disease: "cataract", // "cataract" | "glaucoma" | "retina"
+        s5Panel: "pco",        // "pco" | "multifocal"
+        s5LaserDone: false,
+        s5Adapted: false,
+        s6Exam: 0              // 0..3
+      };
+
+      let animFrameId = null;
+
+      /* =======================================================
+         PALET WARNA DINAMIS UNTUK SVG / CANVAS
+      ======================================================= */
+      function getPalette() {
+        const sw = state.lowVision ? 1.85 : 1;
+        if (state.colorblind) {
+          return {
+            bg: "#09111c",
+            surface: "#122033",
+            outline: state.lowVision ? "#ffffff" : "#cbd5e1",
+            eyeShell: "#56b4e9",
+            lensFill: "rgba(86, 180, 233, 0.25)",
+            iris: "#0072b2",
+            rayCenter: "#56b4e9",     // Biru Langit (solid)
+            rayPeriph: "#e69f00",     // Oranye Terang (putus-putus)
+            rayLaser: "#ffffff",
+            retina: "#e69f00",
+            warning: "#e69f00",
+            danger: "#0072b2",
+            safe: "#56b4e9",
+            cloud: "rgba(230, 159, 0, 0.45)",
+            text: "#ffffff",
+            subtext: "#dbeafe",
+            sw: sw
+          };
+        }
+        return {
+          bg: "#0b1220",
+          surface: "#162033",
+          outline: state.lowVision ? "#fef08a" : "#cbd5e1",
+          eyeShell: "#38bdf8",
+          lensFill: "rgba(186, 230, 253, 0.24)",
+          iris: "#0ea5e9",
+          rayCenter: "#38bdf8",
+          rayPeriph: "#fbbf24",
+          rayLaser: "#34d399",
+          retina: "#f59e0b",
+          warning: "#f59e0b",
+          danger: "#f87171",
+          safe: "#34d399",
+          cloud: "rgba(251, 191, 36, 0.42)",
+          text: state.lowVision ? "#fffde7" : "#f8fafc",
+          subtext: "#cbd5e1",
+          sw: sw
+        };
+      }
+
+      /* =======================================================
+         ELEMEN DOM
+      ======================================================= */
+      const els = {
+        html: document.documentElement,
+        modeIndicator: document.getElementById("active-mode-indicator"),
+        toggleMedical: document.getElementById("toggle-medical"),
+        toggleLowVision: document.getElementById("toggle-lowvision"),
+        toggleColorblind: document.getElementById("toggle-colorblind"),
+        labelMedicalState: document.getElementById("label-medical-state"),
+        tabDewasa: document.getElementById("tab-dewasa"),
+        tabLansia: document.getElementById("tab-lansia"),
+        segmentDesc: document.getElementById("segment-desc"),
+        segmentJumps: document.getElementById("segment-jumps"),
+        stepCounter: document.getElementById("step-counter"),
+        progressFill: document.getElementById("progress-fill"),
+        stepDots: document.getElementById("step-dots"),
+        stageBox: document.getElementById("stage-canvas-box"),
+        stageControls: document.getElementById("stage-controls"),
+        stageCaption: document.getElementById("stage-caption"),
+        storyBadges: document.getElementById("story-badges"),
+        storyTitle: document.getElementById("story-title"),
+        storyText: document.getElementById("story-text"),
+        btnPrev: document.getElementById("btn-prev"),
+        btnNext: document.getElementById("btn-next"),
+        storyCard: document.getElementById("story-card"),
+        familyGuide: document.getElementById("family-guide"),
+        familyStepNum: document.getElementById("family-step-num"),
+        familyToggleBtn: document.getElementById("family-toggle-btn"),
+        familyQuote: document.getElementById("family-quote"),
+        faqList: document.getElementById("faq-list")
+      };
+
+      function stopCanvasAnim() {
+        if (animFrameId !== null) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        }
+      }
+
+      /* =======================================================
+         RENDER VISUAL INTERAKTIF UNTUK SETIAP BABAK (1 - 7)
+      ======================================================= */
+
+      // BABAK 1: HTML5 Canvas — Sudut Pandang Kabin Mobil Malam (Halus, Tanpa Kedipan Cepat)
+      function renderStage1() {
+        els.stageBox.innerHTML = '<canvas class="stage-canvas" id="night-drive-canvas" aria-label="Simulasi penglihatan berkendara malam hari"></canvas>';
+        els.stageControls.innerHTML = `
+          <button type="button" class="stage-ctrl-btn" data-s1="glare" aria-pressed="${state.s1Mode === "glare"}">Silau / Glare</button>
+          <button type="button" class="stage-ctrl-btn" data-s1="halo" aria-pressed="${state.s1Mode === "halo"}">Berpendar / Halo &amp; Starburst</button>
+          <button type="button" class="stage-ctrl-btn" data-s1="dark" aria-pressed="${state.s1Mode === "dark"}">Gelap Mendadak</button>
+        `;
+
+        const captionMap = {
+          glare: state.medicalMode
+            ? "Simulasi glare: hamburan cahaya intraokular menurunkan sensitivitas kontras marka jalan."
+            : "Simulasi silau: cahaya lampu mobil lawan menyebar luas menutupi batas jalan di depan.",
+          halo: state.medicalMode
+            ? "Simulasi halos & starbursts: cincin difraksi dan berkas bintang mengelilingi sumber cahaya titik."
+            : "Simulasi berpendar: muncul lingkaran cahaya dan garis bintang halus di sekeliling lampu kendaraan.",
+          dark: state.medicalMode
+            ? "Simulasi nyctalopia / prolonged photostress recovery: jalanan redup dan pemulihan kontras melambat setelah paparan lampu."
+            : "Simulasi gelap mendadak: pandangan jalanan meredup gelap dan terasa lama pulih setelah tersorot lampu."
+        };
+        els.stageCaption.textContent = captionMap[state.s1Mode];
+
+        els.stageControls.querySelectorAll("[data-s1]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.s1Mode = btn.getAttribute("data-s1");
+            renderStage();
+          });
+        });
+
+        const canvas = document.getElementById("night-drive-canvas");
+        const ctx = canvas.getContext("2d");
+
+        function resizeCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const rect = canvas.getBoundingClientRect();
+          const w = Math.max(300, Math.floor(rect.width));
+          const h = Math.max(220, Math.floor(rect.height));
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          return { w, h };
+        }
+
+        let dims = resizeCanvas();
+        const startTime = performance.now();
+
+        function drawFrame(now) {
+          if (state.step !== 0 || !document.getElementById("night-drive-canvas")) {
+            stopCanvasAnim();
+            return;
+          }
+          const t = (now - startTime) * 0.001; // detik
+          const pal = getPalette();
+          const { w, h } = dims;
+
+          // Gerakan napas/aliran sangat lembut (periode ~6 detik, tanpa kedipan cepat)
+          const gentleWave = 0.5 + 0.5 * Math.sin(t * 1.05);
+
+          // 1. Langit malam
+          const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.52);
+          skyGrad.addColorStop(0, "#050914");
+          skyGrad.addColorStop(1, "#111c33");
+          ctx.fillStyle = skyGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          // 2. Jalan aspal perspektif
+          const horizonY = h * 0.48;
+          ctx.fillStyle = state.s1Mode === "dark" ? "#070b12" : "#172030";
+          ctx.beginPath();
+          ctx.moveTo(w * 0.42, horizonY);
+          ctx.lineTo(w * 0.58, horizonY);
+          ctx.lineTo(w * 0.96, h);
+          ctx.lineTo(w * 0.04, h);
+          ctx.closePath();
+          ctx.fill();
+
+          // Tepi jalan
+          ctx.strokeStyle = state.s1Mode === "dark" ? "rgba(148,163,184,0.22)" : pal.outline;
+          ctx.lineWidth = 2.2 * pal.sw;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.42, horizonY);
+          ctx.lineTo(w * 0.06, h);
+          ctx.moveTo(w * 0.58, horizonY);
+          ctx.lineTo(w * 0.94, h);
+          ctx.stroke();
+
+          // Marka tengah bergerak sangat pelan
+          ctx.strokeStyle = state.s1Mode === "dark" ? "rgba(255,255,255,0.18)" : pal.rayPeriph;
+          ctx.lineWidth = 3 * pal.sw;
+          ctx.setLineDash([16, 18]);
+          ctx.lineDashOffset = -(t * 18);
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5, horizonY + 8);
+          ctx.lineTo(w * 0.5, h);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // 3. Siluet mobil lawan di lajur kiri
+          const carX = w * 0.45;
+          const carY = horizonY + 14;
+          const hl1X = carX - 18;
+          const hl2X = carX + 18;
+          const hlY = carY + 8;
+
+          ctx.fillStyle = "#1e293b";
+          ctx.strokeStyle = pal.outline;
+          ctx.lineWidth = 1.6 * pal.sw;
+          ctx.beginPath();
+          ctx.roundRect(carX - 28, carY - 12, 56, 28, 6);
+          ctx.fill();
+          ctx.stroke();
+
+          // Efek sesuai mode simulasi
+          if (state.s1Mode === "glare") {
+            const radius = (85 + gentleWave * 28) * (w / 620 + 0.35);
+            [hl1X, hl2X].forEach((hx) => {
+              const g = ctx.createRadialGradient(hx, hlY, 3, hx, hlY, radius);
+              g.addColorStop(0, "rgba(255, 255, 240, 0.96)");
+              g.addColorStop(0.25, state.colorblind ? "rgba(230, 159, 0, 0.62)" : "rgba(254, 243, 199, 0.62)");
+              g.addColorStop(0.6, state.colorblind ? "rgba(86, 180, 233, 0.22)" : "rgba(255, 255, 255, 0.18)");
+              g.addColorStop(1, "rgba(255, 255, 255, 0)");
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(hx, hlY, radius, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            // Kabut silau lembut menurunkan kontras jalan
+            ctx.fillStyle = `rgba(255, 252, 235, ${0.14 + gentleWave * 0.06})`;
+            ctx.fillRect(0, horizonY - 25, w, h - horizonY);
+          } else if (state.s1Mode === "halo") {
+            const haloScale = 1 + gentleWave * 0.1;
+            const ringColors = state.colorblind
+              ? ["#56b4e9", "#e69f00", "#0072b2"]
+              : ["#38bdf8", "#fbbf24", "#f87171"];
+
+            [hl1X, hl2X].forEach((hx) => {
+              // Starburst garis halus
+              ctx.save();
+              ctx.translate(hx, hlY);
+              ctx.strokeStyle = state.colorblind ? "rgba(230, 159, 0, 0.72)" : "rgba(255, 250, 220, 0.72)";
+              ctx.lineWidth = 1.6 * pal.sw;
+              for (let i = 0; i < 12; i++) {
+                const ang = (i * Math.PI) / 6 + t * 0.08;
+                const len = (i % 2 === 0 ? 48 : 30) * haloScale;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(Math.cos(ang) * len, Math.sin(ang) * len);
+                ctx.stroke();
+              }
+              // Cincin halo konsentris
+              ringColors.forEach((col, idx) => {
+                ctx.beginPath();
+                ctx.arc(0, 0, (24 + idx * 12) * haloScale, 0, Math.PI * 2);
+                ctx.strokeStyle = col;
+                ctx.lineWidth = (2.6 * pal.sw);
+                if (state.colorblind && idx === 1) ctx.setLineDash([6, 4]);
+                else ctx.setLineDash([]);
+                ctx.stroke();
+              });
+              ctx.setLineDash([]);
+              ctx.restore();
+            });
+          } else if (state.s1Mode === "dark") {
+            // Lampu lawan tampak redup jauh + lapisan gelap menyeluruh di jalan
+            const darkAlpha = 0.56 + gentleWave * 0.12;
+            ctx.fillStyle = `rgba(4, 7, 15, ${darkAlpha})`;
+            ctx.fillRect(0, 0, w, h);
+
+            // Sisa silau redup di tengah pandangan (afterimage)
+            const ag = ctx.createRadialGradient(carX, hlY, 6, carX, hlY, 65);
+            ag.addColorStop(0, "rgba(100, 116, 139, 0.35)");
+            ag.addColorStop(1, "rgba(4, 7, 15, 0)");
+            ctx.fillStyle = ag;
+            ctx.beginPath();
+            ctx.arc(carX, hlY, 65, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Inti lampu depan
+          [hl1X, hl2X].forEach((hx) => {
+            ctx.fillStyle = state.s1Mode === "dark" ? "#94a3b8" : "#ffffff";
+            ctx.beginPath();
+            ctx.arc(hx, hlY, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // 4. Siluet dashboard & setir mobil di bagian bawah
+          ctx.fillStyle = "#0a0f1a";
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          ctx.lineTo(0, h - 38);
+          ctx.quadraticCurveTo(w * 0.5, h - 54, w, h - 38);
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          ctx.fill();
+
+          // Setir mobil di sisi kanan (posisi setir Indonesia)
+          ctx.strokeStyle = pal.outline;
+          ctx.lineWidth = 4.5 * pal.sw;
+          ctx.beginPath();
+          ctx.arc(w * 0.72, h + 12, 54, Math.PI * 1.12, Math.PI * 1.88);
+          ctx.stroke();
+
+          // Label teks langsung di sudut atas kanvas (penting untuk Low Vision & Buta Warna)
+          const badgeLabel =
+            state.s1Mode === "glare" ? "SIMULASI: SILAU (GLARE)" :
+            state.s1Mode === "halo" ? "SIMULASI: BERPENDAR (HALO & STARBURST)" :
+            "SIMULASI: GELAP MENDADAK";
+          ctx.font = `700 ${state.lowVision ? 15 : 13}px system-ui, sans-serif`;
+          const textW = ctx.measureText(badgeLabel).width + 22;
+          ctx.fillStyle = "rgba(10, 15, 26, 0.88)";
+          ctx.strokeStyle = pal.rayPeriph;
+          ctx.lineWidth = 2 * pal.sw;
+          ctx.beginPath();
+          ctx.roundRect(14, 14, textW, 30, 8);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = pal.text;
+          ctx.fillText(badgeLabel, 25, 34);
+
+          animFrameId = requestAnimationFrame(drawFrame);
+        }
+
+        animFrameId = requestAnimationFrame(drawFrame);
+      }
+
+      // BABAK 2: SVG Potongan Melintang Bola Mata (Siang vs Malam / Spherical Aberration)
+      function renderStage2() {
+        const pal = getPalette();
+        const isNight = state.s2Mode === "night";
+        const sw = pal.sw;
+
+        // Bukaan pupil: siang kecil (y 114..146), malam lebar (y 82..178)
+        const pupilTop = isNight ? 82 : 114;
+        const pupilBot = isNight ? 178 : 146;
+        const focusX = 560; // Permukaan retina
+        const periphFocusX = 486; // Fokus sinar tepi di depan retina (positive spherical aberration)
+
+        els.stageBox.innerHTML = `
+          <svg class="stage-svg" viewBox="0 0 680 280" role="img" aria-label="Diagram potongan melintang bola mata membandingkan pupil siang dan pupil malam">
+            <rect width="680" height="280" fill="${pal.bg}"/>
+
+            <!-- Label Kondisi -->
+            <rect x="16" y="14" width="${isNight ? 286 : 252}" height="30" rx="8" fill="${pal.surface}" stroke="${isNight ? pal.rayPeriph : pal.rayCenter}" stroke-width="${1.8 * sw}"/>
+            <text x="28" y="34" fill="${pal.text}" font-size="13.5" font-weight="700">
+              ${isNight ? "MALAM: Pupil Lebar (5–7 mm)" : "SIANG: Pupil Kecil (2–3 mm)"}
+            </text>
+
+            <!-- Bola Mata -->
+            <ellipse cx="420" cy="140" rx="165" ry="110" fill="${pal.surface}" stroke="${pal.eyeShell}" stroke-width="${2.6 * sw}"/>
+            <!-- Kornea menonjol di kiri -->
+            <path d="M 272 72 Q 214 140 272 208" fill="rgba(56,189,248,0.12)" stroke="${pal.eyeShell}" stroke-width="${3 * sw}"/>
+
+            <!-- Lapisan Retina (belakang) -->
+            <path d="M 526 54 A 155 104 0 0 1 526 226" fill="none" stroke="${pal.retina}" stroke-width="${4.5 * sw}" stroke-linecap="round"/>
+
+            <!-- Lensa Kristalina -->
+            <ellipse cx="304" cy="140" rx="22" ry="62" fill="${pal.lensFill}" stroke="${pal.outline}" stroke-width="${2.2 * sw}"/>
+
+            <!-- Iris Atas & Bawah -->
+            <rect x="266" y="48" width="14" height="${pupilTop - 48}" rx="5" fill="${pal.iris}" stroke="${pal.outline}" stroke-width="${1.5 * sw}"/>
+            <rect x="266" y="${pupilBot}" width="14" height="${232 - pupilBot}" rx="5" fill="${pal.iris}" stroke="${pal.outline}" stroke-width="${1.5 * sw}"/>
+
+            <!-- Sinar Tengah (Paraksial - Solid) -->
+            <g stroke="${pal.rayCenter}" stroke-width="${2.6 * sw}" fill="none">
+              <polyline points="24,126 286,126 312,128 ${focusX},140"/>
+              <polyline points="24,154 286,154 312,152 ${focusX},140"/>
+            </g>
+
+            ${isNight ? `
+              <!-- Sinar Tepi (Perifer - Putus-putus, Fokus di Depan Retina) -->
+              <g stroke="${pal.rayPeriph}" stroke-width="${2.6 * sw}" stroke-dasharray="8 5" fill="none">
+                <polyline points="24,90 274,90 308,94 ${periphFocusX},140 ${focusX},166"/>
+                <polyline points="24,190 274,190 308,186 ${periphFocusX},140 ${focusX},114"/>
+              </g>
+              <!-- Titik Fokus Sinar Tepi (Anterior) -->
+              <circle cx="${periphFocusX}" cy="140" r="${5.5 * sw}" fill="${pal.rayPeriph}" stroke="${pal.bg}" stroke-width="1.5"/>
+              <text x="${periphFocusX - 58}" y="220" fill="${pal.rayPeriph}" font-size="12.5" font-weight="700">Fokus Tepi (Di Depan)</text>
+              <line x1="${periphFocusX}" y1="150" x2="${periphFocusX}" y2="205" stroke="${pal.rayPeriph}" stroke-width="${1.5 * sw}" stroke-dasharray="4 3"/>
+
+              <!-- Lingkaran Buram Melebar di Retina -->
+              <line x1="${focusX}" y1="112" x2="${focusX}" y2="168" stroke="${pal.rayPeriph}" stroke-width="${6 * sw}" stroke-linecap="round" opacity="0.75"/>
+              <text x="572" y="108" fill="${pal.rayPeriph}" font-size="12.5" font-weight="700">Pendaran</text>
+              <text x="572" y="124" fill="${pal.rayPeriph}" font-size="12.5" font-weight="700">Melebar</text>
+            ` : `
+              <!-- Sinar Tepi Terhalang Iris saat Siang -->
+              <g stroke="${pal.rayPeriph}" stroke-width="${2 * sw}" stroke-dasharray="6 5" opacity="0.55" fill="none">
+                <line x1="24" y1="90" x2="262" y2="90"/>
+                <line x1="24" y1="190" x2="262" y2="190"/>
+              </g>
+              <!-- Satu Titik Fokus Tajam di Retina -->
+              <circle cx="${focusX}" cy="140" r="${6.5 * sw}" fill="${pal.safe}" stroke="${pal.bg}" stroke-width="1.5"/>
+              <text x="572" y="136" fill="${pal.safe}" font-size="13" font-weight="700">1 Titik</text>
+              <text x="572" y="153" fill="${pal.safe}" font-size="13" font-weight="700">Tajam</text>
+            `}
+
+            <!-- Label Anatomi Wajib -->
+            <text x="28" y="118" fill="${pal.rayCenter}" font-size="13" font-weight="700">Sinar Tengah (solid)</text>
+            <text x="28" y="80" fill="${pal.rayPeriph}" font-size="13" font-weight="700">Sinar Tepi (putus-putus)</text>
+            <text x="252" y="256" fill="${pal.text}" font-size="13.5" font-weight="700">Pupil</text>
+            <line x1="272" y1="240" x2="272" y2="${pupilBot + 4}" stroke="${pal.outline}" stroke-width="${1.4 * sw}"/>
+            <text x="545" y="256" fill="${pal.retina}" font-size="13.5" font-weight="700">Retina</text>
+          </svg>
+        `;
+
+        els.stageControls.innerHTML = `
+          <button type="button" class="stage-ctrl-btn" data-s2="day" aria-pressed="${!isNight}">Siang Hari (Pupil Kecil)</button>
+          <button type="button" class="stage-ctrl-btn" data-s2="night" aria-pressed="${isNight}">Malam Hari (Pupil Lebar)</button>
+        `;
+        els.stageCaption.textContent = isNight
+          ? (state.medicalMode
+              ? "Pupil melebar mengekspos perifer kornea/lensa: sinar tepi terfokus anterior terhadap retina (positive spherical aberration)."
+              : "Saat malam pupil melebar, sehingga sinar tepi jatuh di depan retina dan membentuk lingkaran pendaran.")
+          : (state.medicalMode
+              ? "Pupil kecil memblokir sinar perifer sehingga hanya sinar paraksial yang masuk dan bertemu tajam di retina."
+              : "Saat siang pupil mengecil, sinar tepi terhalang iris dan sinar tengah bertemu tepat di satu titik tajam di retina.");
+
+        els.stageControls.querySelectorAll("[data-s2]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.s2Mode = btn.getAttribute("data-s2");
+            renderStage();
+          });
+        });
+      }
+
+      // BABAK 3: 3 Panel Penyebab Optik (Mata Kering, Silinder, Pasca-LASIK/PRK)
+      function renderStage3() {
+        const pal = getPalette();
+        const sw = pal.sw;
+        let innerSvg = "";
+
+        if (state.s3Card === "dryeye") {
+          innerSvg = `
+            <text x="24" y="34" fill="${pal.text}" font-size="15" font-weight="800">1. Permukaan Air Mata Pecah / Kering (Dry Eye)</text>
+            <!-- Kornea + Lapisan Air Mata Tidak Rata -->
+            <path d="M 330 60 Q 250 145 330 230" fill="none" stroke="${pal.eyeShell}" stroke-width="${5 * sw}"/>
+            <path d="M 318 66 Q 282 95 292 115 Q 268 140 288 165 Q 272 195 318 224" fill="none" stroke="${pal.rayPeriph}" stroke-width="${4 * sw}" stroke-dasharray="10 6"/>
+            <!-- Sinar masuk terpantul acak -->
+            <g stroke="${pal.rayCenter}" stroke-width="${2.4 * sw}">
+              <line x1="60" y1="100" x2="288" y2="100"/>
+              <line x1="60" y1="145" x2="276" y2="145"/>
+              <line x1="60" y1="190" x2="288" y2="190"/>
+            </g>
+            <!-- Sinar terhambur ke segala arah -->
+            <g stroke="${pal.rayPeriph}" stroke-width="${2.4 * sw}" stroke-dasharray="7 4">
+              <line x1="288" y1="100" x2="540" y2="70"/>
+              <line x1="288" y1="100" x2="520" y2="155"/>
+              <line x1="276" y1="145" x2="555" y2="115"/>
+              <line x1="276" y1="145" x2="535" y2="205"/>
+              <line x1="288" y1="190" x2="545" y2="165"/>
+              <line x1="288" y1="190" x2="510" y2="235"/>
+            </g>
+            <text x="64" y="84" fill="${pal.rayCenter}" font-size="13" font-weight="700">Cahaya Lampu Masuk</text>
+            <text x="372" y="252" fill="${pal.rayPeriph}" font-size="13" font-weight="700">Air mata pecah menghamburkan cahaya ke segala arah</text>
+          `;
+        } else if (state.s3Card === "astigmatism") {
+          innerSvg = `
+            <text x="24" y="34" fill="${pal.text}" font-size="15" font-weight="800">2. Kornea Lonjong (Mata Silinder / Astigmatisme)</text>
+            <!-- Bentuk kornea lonjong (oval) -->
+            <ellipse cx="235" cy="145" rx="46" ry="76" fill="${pal.lensFill}" stroke="${pal.eyeShell}" stroke-width="${3 * sw}"/>
+            <line x1="235" y1="62" x2="235" y2="228" stroke="${pal.rayCenter}" stroke-width="${1.8 * sw}" stroke-dasharray="4 4"/>
+            <line x1="182" y1="145" x2="288" y2="145" stroke="${pal.rayPeriph}" stroke-width="${1.8 * sw}" stroke-dasharray="4 4"/>
+            <text x="152" y="246" fill="${pal.text}" font-size="13" font-weight="700">Kelengkungan Tidak Sama</text>
+
+            <!-- Panah hasil -->
+            <line x1="315" y1="145" x2="395" y2="145" stroke="${pal.outline}" stroke-width="${2.6 * sw}"/>
+            <polygon points="395,137 412,145 395,153" fill="${pal.outline}"/>
+
+            <!-- Titik lampu berubah jadi garis pendar miring -->
+            <rect x="435" y="70" width="205" height="150" rx="14" fill="#060a12" stroke="${pal.outline}" stroke-width="${2 * sw}"/>
+            <line x1="470" y1="195" x2="605" y2="95" stroke="${pal.rayPeriph}" stroke-width="${10 * sw}" stroke-linecap="round" opacity="0.4"/>
+            <line x1="485" y1="184" x2="590" y2="106" stroke="#ffffff" stroke-width="${4 * sw}" stroke-linecap="round"/>
+            <circle cx="538" cy="145" r="9" fill="#ffffff"/>
+            <text x="454" y="244" fill="${pal.rayPeriph}" font-size="13" font-weight="700">Lampu jadi garis pendar</text>
+          `;
+        } else {
+          innerSvg = `
+            <text x="24" y="34" fill="${pal.text}" font-size="15" font-weight="800">3. Kornea Pasca-LASIK / PRK pada Pupil Lebar</text>
+            <!-- Kornea tengah lebih datar (oblate) -->
+            <path d="M 270 62 C 235 90, 232 200, 270 228" fill="rgba(56,189,248,0.14)" stroke="${pal.eyeShell}" stroke-width="${3.2 * sw}"/>
+            <!-- Zona Optik Tengah -->
+            <rect x="234" y="106" width="22" height="78" fill="none" stroke="${pal.safe}" stroke-width="${2.2 * sw}"/>
+            <text x="108" y="148" fill="${pal.safe}" font-size="12.5" font-weight="700">Zona Optik</text>
+
+            <!-- Pupil Lebar Malam -->
+            <rect x="278" y="54" width="12" height="24" rx="4" fill="${pal.iris}"/>
+            <rect x="278" y="212" width="12" height="24" rx="4" fill="${pal.iris}"/>
+
+            <!-- Sinar dalam zona optik fokus baik -->
+            <polyline points="60,124 252,124 560,145" fill="none" stroke="${pal.rayCenter}" stroke-width="${2.4 * sw}"/>
+            <polyline points="60,166 252,166 560,145" fill="none" stroke="${pal.rayCenter}" stroke-width="${2.4 * sw}"/>
+
+            <!-- Sinar luar zona optik membias tajam (aberasi sferis) -->
+            <polyline points="60,86 266,86 458,145 560,185" fill="none" stroke="${pal.rayPeriph}" stroke-width="${2.5 * sw}" stroke-dasharray="8 5"/>
+            <polyline points="60,204 266,204 458,145 560,105" fill="none" stroke="${pal.rayPeriph}" stroke-width="${2.5 * sw}" stroke-dasharray="8 5"/>
+
+            <!-- Retina -->
+            <path d="M 555 68 Q 575 145 555 222" fill="none" stroke="${pal.retina}" stroke-width="${4.5 * sw}"/>
+            <text x="412" y="252" fill="${pal.rayPeriph}" font-size="13" font-weight="700">Sinar tepi luar zona optik memicu halo</text>
+          `;
+        }
+
+        els.stageBox.innerHTML = `<svg class="stage-svg" viewBox="0 0 680 272" role="img" aria-label="Ilustrasi penyebab optik silau malam"><rect width="680" height="272" fill="${pal.bg}"/>${innerSvg}</svg>`;
+        els.stageControls.innerHTML = `
+          <button type="button" class="stage-ctrl-btn" data-s3="dryeye" aria-pressed="${state.s3Card === "dryeye"}">1. Mata Kering</button>
+          <button type="button" class="stage-ctrl-btn" data-s3="astigmatism" aria-pressed="${state.s3Card === "astigmatism"}">2. Mata Silinder</button>
+          <button type="button" class="stage-ctrl-btn" data-s3="lasik" aria-pressed="${state.s3Card === "lasik"}">3. Pasca-LASIK / PRK</button>
+        `;
+        const cap3 = {
+          dryeye: "Permukaan air mata yang tidak rata memecah cahaya lampu seperti kaca depan mobil yang kotor.",
+          astigmatism: "Kornea berbentuk lonjong membelah titik cahaya menjadi garis pendar memanjang.",
+          lasik: "Saat pupil melebar melebihi zona optik kornea pasca-laser, pendaran halo di malam hari dapat meningkat."
+        };
+        els.stageCaption.textContent = cap3[state.s3Card];
+
+        els.stageControls.querySelectorAll("[data-s3]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.s3Card = btn.getAttribute("data-s3");
+            renderStage();
+          });
+        });
+      }
+
+      // BABAK 4: 3 Penyakit Mata yang Harus Diwaspadai
+      function renderStage4() {
+        const pal = getPalette();
+        const sw = pal.sw;
+        let innerSvg = "";
+
+        if (state.s4Disease === "cataract") {
+          innerSvg = `
+            <text x="24" y="34" fill="${pal.text}" font-size="15" font-weight="800">1. Katarak (Kekeruhan Belakang Lensa / PSC)</text>
+            <ellipse cx="420" cy="145" rx="158" ry="102" fill="${pal.surface}" stroke="${pal.eyeShell}" stroke-width="${2.4 * sw}"/>
+            <ellipse cx="304" cy="145" rx="26" ry="56" fill="${pal.lensFill}" stroke="${pal.outline}" stroke-width="${2.2 * sw}"/>
+            <!-- Kekeruhan PSC di belakang lensa -->
+            <ellipse cx="320" cy="145" rx="10" ry="38" fill="${pal.cloud}" stroke="${pal.warning}" stroke-width="${2 * sw}" stroke-dasharray="4 3"/>
+            <text x="230" y="232" fill="${pal.warning}" font-size="13" font-weight="700">Lensa Keruh (PSC)</text>
+
+            <!-- Sinar masuk lalu pecah menyebar (Mie scattering) -->
+            <g stroke="${pal.rayCenter}" stroke-width="${2.5 * sw}">
+              <line x1="50" y1="120" x2="316" y2="120"/>
+              <line x1="50" y1="145" x2="316" y2="145"/>
+              <line x1="50" y1="170" x2="316" y2="170"/>
+            </g>
+            <g stroke="${pal.warning}" stroke-width="${2.3 * sw}" stroke-dasharray="7 5">
+              <line x1="324" y1="120" x2="555" y2="80"/>
+              <line x1="324" y1="120" x2="562" y2="155"/>
+              <line x1="324" y1="145" x2="560" y2="110"/>
+              <line x1="324" y1="145" x2="558" y2="195"/>
+              <line x1="324" y1="170" x2="550" y2="215"/>
+            </g>
+            <text x="392" y="262" fill="${pal.warning}" font-size="13" font-weight="700">Cahaya terhambur menyilaukan ke seluruh retina</text>
+          `;
+        } else if (state.s4Disease === "glaucoma") {
+          innerSvg = `
+            <text x="24" y="34" fill="${pal.text}" font-size="15" font-weight="800">2. Glaukoma Sudut Tertutup (Tekanan Naik Saat Gelap)</text>
+            <!-- Kornea berkabut -->
+            <path d="M 272 68 Q 204 145 272 222" fill="rgba(230, 159, 0, 0.25)" stroke="${pal.warning}" stroke-width="${4 * sw}" stroke-dasharray="8 4"/>
+            <ellipse cx="420" cy="145" rx="155" ry="100" fill="${pal.surface}" stroke="${pal.eyeShell}" stroke-width="${2.4 * sw}"/>
+            <!-- Iris menonjol ke depan menjepit sudut -->
+            <path d="M 274 72 Q 256 90 278 106" fill="none" stroke="${pal.iris}" stroke-width="${7 * sw}" stroke-linecap="round"/>
+            <path d="M 274 218 Q 256 200 278 184" fill="none" stroke="${pal.iris}" stroke-width="${7 * sw}" stroke-linecap="round"/>
+            <!-- Lingkaran penanda sudut terjepit -->
+            <circle cx="268" cy="76" r="14" fill="none" stroke="${pal.warning}" stroke-width="${2.4 * sw}"/>
+            <text x="72" y="76" fill="${pal.warning}" font-size="13" font-weight="700">Sudut Saluran Terjepit</text>
+            <line x1="215" y1="74" x2="252" y2="76" stroke="${pal.warning}" stroke-width="${1.8 * sw}"/>
+
+            <!-- Panah tekanan bola mata naik -->
+            <g stroke="${pal.warning}" stroke-width="${2.4 * sw}" fill="none">
+              <line x1="420" y1="145" x2="420" y2="85"/>
+              <line x1="420" y1="145" x2="420" y2="205"/>
+              <line x1="420" y1="145" x2="485" y2="145"/>
+              <line x1="420" y1="145" x2="355" y2="145"/>
+            </g>
+            <rect x="366" y="130" width="110" height="30" rx="6" fill="${pal.bg}" stroke="${pal.warning}" stroke-width="${2 * sw}"/>
+            <text x="376" y="150" fill="${pal.warning}" font-size="13" font-weight="800">TEKANAN NAIK</text>
+
+            <text x="64" y="154" fill="${pal.text}" font-size="13" font-weight="700">Kornea Berkabut</text>
+            <text x="64" y="172" fill="${pal.subtext}" font-size="12.5">(Muncul cincin pelangi)</text>
+          `;
+        } else {
+          innerSvg = `
+            <text x="24" y="34" fill="${pal.text}" font-size="15" font-weight="800">3. Gangguan Retina &amp; Saraf Mata (Adaptasi Gelap Lambat)</text>
+            <ellipse cx="360" cy="145" rx="155" ry="100" fill="${pal.surface}" stroke="${pal.eyeShell}" stroke-width="${2.4 * sw}"/>
+            <!-- Retina & Saraf Optik disorot -->
+            <path d="M 465 65 A 145 96 0 0 1 465 225" fill="none" stroke="${pal.warning}" stroke-width="${6 * sw}"/>
+            <!-- Saraf optik keluar ke kanan -->
+            <path d="M 510 130 L 620 130 M 510 160 L 620 160" stroke="${pal.warning}" stroke-width="${3.2 * sw}"/>
+            <path d="M 515 145 L 610 145" stroke="${pal.rayCenter}" stroke-width="${2.6 * sw}" stroke-dasharray="10 8"/>
+            <!-- Cahaya masuk normal namun sinyal melambat -->
+            <polyline points="60,128 240,128 498,145" fill="none" stroke="${pal.rayCenter}" stroke-width="${2.4 * sw}"/>
+            <polyline points="60,162 240,162 498,145" fill="none" stroke="${pal.rayCenter}" stroke-width="${2.4 * sw}"/>
+            <text x="488" y="96" fill="${pal.warning}" font-size="13" font-weight="700">Lapisan Retina</text>
+            <text x="515" y="190" fill="${pal.text}" font-size="13" font-weight="700">Saraf Optik</text>
+            <text x="515" y="208" fill="${pal.subtext}" font-size="12.5">Sinyal adaptasi gelap lambat</text>
+          `;
+        }
+
+        els.stageBox.innerHTML = `<svg class="stage-svg" viewBox="0 0 680 278" role="img" aria-label="Ilustrasi penyakit mata penyebab silau malam"><rect width="680" height="278" fill="${pal.bg}"/>${innerSvg}</svg>`;
+        els.stageControls.innerHTML = `
+          <button type="button" class="stage-ctrl-btn" data-s4="cataract" aria-pressed="${state.s4Disease === "cataract"}">1. Katarak</button>
+          <button type="button" class="stage-ctrl-btn" data-s4="glaucoma" aria-pressed="${state.s4Disease === "glaucoma"}">2. Glaukoma Sudut Tertutup</button>
+          <button type="button" class="stage-ctrl-btn" data-s4="retina" aria-pressed="${state.s4Disease === "retina"}">3. Retina &amp; Saraf Mata</button>
+        `;
+        const cap4 = {
+          cataract: "Kekeruhan di belakang lensa (katarak PSC) menghamburkan cahaya lampu mobil sehingga terasa sangat menyilaukan.",
+          glaucoma: "Saat gelap pupil melebar dan dapat menjepit sudut saluran cairan mata; tekanan naik membuat kornea berkabut dan muncul cincin pelangi.",
+          retina: "Kelainan sel batang retina, makula, atau saraf optik memperlambat pemulihan penglihatan di jalanan gelap."
+        };
+        els.stageCaption.textContent = cap4[state.s4Disease];
+
+        els.stageControls.querySelectorAll("[data-s4]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.s4Disease = btn.getAttribute("data-s4");
+            renderStage();
+          });
+        });
+      }
+
+      // BABAK 5: Khusus Pasca-Operasi Katarak (PCO + Laser Nd:YAG & Lensa Multifokal)
+      function renderStage5() {
+        const pal = getPalette();
+        const sw = pal.sw;
+        let innerSvg = "";
+
+        if (state.s5Panel === "pco") {
+          const cleared = state.s5LaserDone;
+          innerSvg = `
+            <text x="24" y="34" fill="${pal.text}" font-size="15" font-weight="800">
+              ${cleared ? "Setelah Laser Nd:YAG — Lubang Bening Terbuka" : "Selaput Kapsul Belakang Keruh (PCO)"}
+            </text>
+            <!-- Lensa Tanam (IOL) Bening -->
+            <ellipse cx="270" cy="145" rx="18" ry="54" fill="rgba(56,189,248,0.22)" stroke="${pal.eyeShell}" stroke-width="${2.6 * sw}"/>
+            <text x="218" y="220" fill="${pal.eyeShell}" font-size="12.5" font-weight="700">Lensa Tanam (Bening)</text>
+
+            <!-- Selaput Kapsul Posterior di belakang IOL -->
+            ${cleared ? `
+              <!-- Terbuka bersih di bagian tengah -->
+              <line x1="302" y1="88" x2="302" y2="116" stroke="${pal.warning}" stroke-width="${5 * sw}" stroke-linecap="round"/>
+              <line x1="302" y1="174" x2="302" y2="202" stroke="${pal.warning}" stroke-width="${5 * sw}" stroke-linecap="round"/>
+              <!-- Berkas laser halus -->
+              <line x1="170" y1="145" x2="302" y2="145" stroke="${pal.rayLaser}" stroke-width="${2 * sw}" stroke-dasharray="5 5" opacity="0.7"/>
+              <!-- Sinar kembali lurus fokus ke retina -->
+              <polyline points="56,125 270,125 565,145" fill="none" stroke="${pal.rayCenter}" stroke-width="${2.8 * sw}"/>
+              <polyline points="56,165 270,165 565,145" fill="none" stroke="${pal.rayCenter}" stroke-width="${2.8 * sw}"/>
+              <circle cx="565" cy="145" r="${7 * sw}" fill="${pal.safe}"/>
+              <text x="456" y="96" fill="${pal.safe}" font-size="13.5" font-weight="700">Fokus Kembali Jernih!</text>
+            ` : `
+              <!-- Selaput utuh keruh menghalangi sinar -->
+              <line x1="302" y1="88" x2="302" y2="202" stroke="${pal.warning}" stroke-width="${6 * sw}" stroke-dasharray="7 4" stroke-linecap="round"/>
+              <text x="288" y="74" fill="${pal.warning}" font-size="12.5" font-weight="700">Selaput Keruh (PCO)</text>
+              <!-- Sinar masuk lalu tersebar -->
+              <line x1="56" y1="125" x2="298" y2="125" stroke="${pal.rayCenter}" stroke-width="${2.6 * sw}"/>
+              <line x1="56" y1="165" x2="298" y2="165" stroke="${pal.rayCenter}" stroke-width="${2.6 * sw}"/>
+              <g stroke="${pal.warning}" stroke-width="${2.4 * sw}" stroke-dasharray="8 5">
+                <line x1="306" y1="125" x2="558" y2="85"/>
+                <line x1="306" y1="125" x2="558" y2="165"/>
+                <line x1="306" y1="165" x2="558" y2="120"/>
+                <line x1="306" y1="165" x2="558" y2="208"/>
+              </g>
+              <text x="415" y="248" fill="${pal.warning}" font-size="13" font-weight="700">Sinar terhambur — bukan katarak tumbuh lagi</text>
+            `}
+            <!-- Retina -->
+            <path d="M 555 68 Q 582 145 555 222" fill="none" stroke="${pal.retina}" stroke-width="${4.5 * sw}"/>
+            <text x="582" y="150" fill="${pal.retina}" font-size="13" font-weight="700">Retina</text>
+          `;
+        } else {
+          const adapted = state.s5Adapted;
+          const haloOpacity = adapted ? 0.25 : 0.85;
+          innerSvg = `
+            <text x="24" y="34" fill="${pal.text}" font-size="15" font-weight="800">
+              Lensa Tanam Multifokal &amp; Adaptasi Otak (${adapted ? "Setelah Terbiasa" : "Masa Awal"})
+            </text>
+            <!-- Lensa multifokal bercincin konsentris (tampak depan) -->
+            <g transform="translate(155, 148)">
+              <circle cx="0" cy="0" r="62" fill="${pal.lensFill}" stroke="${pal.eyeShell}" stroke-width="${2.8 * sw}"/>
+              <circle cx="0" cy="0" r="46" fill="none" stroke="${pal.rayCenter}" stroke-width="${1.8 * sw}"/>
+              <circle cx="0" cy="0" r="30" fill="none" stroke="${pal.rayPeriph}" stroke-width="${1.8 * sw}" stroke-dasharray="5 3"/>
+              <circle cx="0" cy="0" r="14" fill="none" stroke="${pal.rayCenter}" stroke-width="${1.8 * sw}"/>
+            </g>
+            <text x="72" y="236" fill="${pal.text}" font-size="13" font-weight="700">Cincin Fokus Jauh &amp; Dekat</text>
+
+            <!-- Panah -->
+            <line x1="242" y1="148" x2="320" y2="148" stroke="${pal.outline}" stroke-width="${2.4 * sw}"/>
+            <polygon points="320,140 336,148 320,156" fill="${pal.outline}"/>
+
+            <!-- Persepsi cincin cahaya di malam hari -->
+            <rect x="358" y="64" width="286" height="168" rx="14" fill="#060a12" stroke="${pal.outline}" stroke-width="${2 * sw}"/>
+            <circle cx="460" cy="148" r="10" fill="#ffffff"/>
+            <circle cx="460" cy="148" r="28" fill="none" stroke="${pal.rayCenter}" stroke-width="${2.6 * sw}" opacity="${haloOpacity}"/>
+            <circle cx="460" cy="148" r="44" fill="none" stroke="${pal.rayPeriph}" stroke-width="${2.6 * sw}" stroke-dasharray="7 4" opacity="${haloOpacity}"/>
+            <circle cx="460" cy="148" r="58" fill="none" stroke="${pal.rayCenter}" stroke-width="${2 * sw}" opacity="${haloOpacity * 0.7}"/>
+
+            <!-- Ikon adaptasi otak -->
+            <rect x="536" y="96" width="94" height="104" rx="10" fill="${pal.surface}" stroke="${adapted ? pal.safe : pal.rayPeriph}" stroke-width="${2 * sw}"/>
+            <text x="583" y="134" text-anchor="middle" fill="${adapted ? pal.safe : pal.rayPeriph}" font-size="13" font-weight="800">OTAK</text>
+            <text x="583" y="156" text-anchor="middle" fill="${pal.text}" font-size="12" font-weight="700">${adapted ? "Sudah" : "Mulai"}</text>
+            <text x="583" y="174" text-anchor="middle" fill="${pal.text}" font-size="12" font-weight="700">${adapted ? "Beradaptasi" : "Mengenali"}</text>
+          `;
+        }
+
+        els.stageBox.innerHTML = `<svg class="stage-svg" viewBox="0 0 680 272" role="img" aria-label="Ilustrasi pasca-operasi katarak: PCO dengan laser YAG dan lensa multifokal"><rect width="680" height="272" fill="${pal.bg}"/>${innerSvg}</svg>`;
+
+        const subAction = state.s5Panel === "pco"
+          ? `<button type="button" class="stage-ctrl-btn" id="btn-s5-laser" aria-pressed="${state.s5LaserDone}">${state.s5LaserDone ? "Ulangi Kondisi Keruh" : "Simulasikan Laser Nd:YAG"}</button>`
+          : `<button type="button" class="stage-ctrl-btn" id="btn-s5-adapt" aria-pressed="${state.s5Adapted}">${state.s5Adapted ? "Lihat Masa Awal" : "Simulasikan Adaptasi Otak"}</button>`;
+
+        els.stageControls.innerHTML = `
+          <button type="button" class="stage-ctrl-btn" data-s5="pco" aria-pressed="${state.s5Panel === "pco"}">Panel 1: Selaput Keruh (PCO)</button>
+          <button type="button" class="stage-ctrl-btn" data-s5="multifocal" aria-pressed="${state.s5Panel === "multifocal"}">Panel 2: Lensa Multifokal</button>
+          ${subAction}
+        `;
+
+        els.stageCaption.textContent = state.s5Panel === "pco"
+          ? (state.s5LaserDone
+              ? "Laser Nd:YAG membuka lubang bening di tengah selaput tanpa bedah sehingga cahaya fokus tajam kembali."
+              : "Klik 'Simulasikan Laser Nd:YAG' untuk melihat bagaimana selaput keruh dibersihkan cepat di poli mata.")
+          : (state.s5Adapted
+              ? "Seiring neuroadaptasi otak, cincin cahaya di sekitar lampu malam perlahan meredup dan tidak lagi mengganggu."
+              : "Lensa multifokal membagi cahaya ke fokus jauh dan dekat; klik simulasi adaptasi otak untuk melihat perubahannya.");
+
+        els.stageControls.querySelectorAll("[data-s5]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.s5Panel = btn.getAttribute("data-s5");
+            renderStage();
+          });
+        });
+
+        const btnLaser = document.getElementById("btn-s5-laser");
+        if (btnLaser) {
+          btnLaser.addEventListener("click", () => {
+            state.s5LaserDone = !state.s5LaserDone;
+            renderStage();
+          });
+        }
+        const btnAdapt = document.getElementById("btn-s5-adapt");
+        if (btnAdapt) {
+          btnAdapt.addEventListener("click", () => {
+            state.s5Adapted = !state.s5Adapted;
+            renderStage();
+          });
+        }
+      }
+
+      // BABAK 6: 4 Langkah Pemeriksaan Poli Mata + Lencana Mitos Kacamata Kuning
+      function renderStage6() {
+        const pal = getPalette();
+        const sw = pal.sw;
+        const exams = [
+          {
+            label: "1. Tajam Penglihatan & Pinhole",
+            awam: "Mengukur ukuran kacamata (minus/silinder) serta tes lubang kecil (pinhole) untuk menilai fokus optik.",
+            medis: "Refraksi subjektif/objektif dan tes pinhole untuk membedakan kelainan refraksi/media vs patologi neuroretina."
+          },
+          {
+            label: "2. Lampu Celah (Slit-Lamp)",
+            awam: "Memeriksa permukaan air mata, kornea, kejernihan lensa asli, atau posisi & selaput lensa tanam.",
+            medis: "Biomikroskopi slit-lamp: evaluasi tear film (TBUT), kornea, retroiluminasi PSC/PCO, dan sentrasi IOL."
+          },
+          {
+            label: "3. Tekanan & Sudut Mata",
+            awam: "Mengukur tekanan bola mata dan memeriksa ruang saluran cairan mata agar risiko glaukoma terdeteksi.",
+            medis: "Tonometri dan gonioskopi untuk mendeteksi sudut bilik mata depan sempit atau kecurigaan primary angle closure."
+          },
+          {
+            label: "4. Retina & Saraf Optik",
+            awam: "Melihat lapisan belakang mata (retina) dan saraf mata untuk memastikan adaptasi gelap bekerja baik.",
+            medis: "Funduskopi, OCT makula/RNFL, atau aberometri kornea bila terdapat indikasi klinis."
+          }
+        ];
+
+        const active = state.s6Exam;
+        const cardX = [24, 184, 344, 504];
+
+        const cardsSvg = exams.map((ex, idx) => {
+          const isAct = idx === active;
+          const x = cardX[idx];
+          const strokeCol = isAct ? pal.rayPeriph : pal.outline;
+          const fillCol = isAct ? (state.colorblind ? "#102b42" : "#1b2e47") : pal.surface;
+          let icon = "";
+          if (idx === 0) {
+            icon = `<text x="${x + 74}" y="96" text-anchor="middle" fill="${pal.text}" font-size="24" font-weight="800">E</text>
+                    <circle cx="${x + 74}" cy="116" r="6" fill="none" stroke="${pal.rayCenter}" stroke-width="${2 * sw}"/>`;
+          } else if (idx === 1) {
+            icon = `<line x1="${x + 74}" y1="74" x2="${x + 74}" y2="122" stroke="${pal.rayPeriph}" stroke-width="${3 * sw}"/>
+                    <ellipse cx="${x + 74}" cy="98" rx="22" ry="14" fill="none" stroke="${pal.eyeShell}" stroke-width="${2.2 * sw}"/>`;
+          } else if (idx === 2) {
+            icon = `<circle cx="${x + 74}" cy="98" r="20" fill="none" stroke="${pal.eyeShell}" stroke-width="${2.2 * sw}"/>
+                    <line x1="${x + 74}" y1="98" x2="${x + 86}" y2="86" stroke="${pal.rayPeriph}" stroke-width="${2.8 * sw}" stroke-linecap="round"/>`;
+          } else {
+            icon = `<circle cx="${x + 74}" cy="98" r="20" fill="rgba(245,158,11,0.2)" stroke="${pal.retina}" stroke-width="${2.4 * sw}"/>
+                    <circle cx="${x + 68}" cy="98" r="6" fill="${pal.rayPeriph}"/>`;
+          }
+
+          return `
+            <g>
+              <rect x="${x}" y="52" width="148" height="126" rx="12" fill="${fillCol}" stroke="${strokeCol}" stroke-width="${(isAct ? 3.2 : 1.6) * sw}" ${state.colorblind && isAct ? 'stroke-dasharray="8 4"' : ""}/>
+              ${icon}
+              <text x="${x + 74}" y="148" text-anchor="middle" fill="${pal.text}" font-size="12" font-weight="700">Langkah ${idx + 1}</text>
+              <text x="${x + 74}" y="166" text-anchor="middle" fill="${pal.subtext}" font-size="11" font-weight="600">${idx === 0 ? "Visus & Pinhole" : idx === 1 ? "Slit-Lamp" : idx === 2 ? "Tekanan & Sudut" : "Retina & Saraf"}</text>
+            </g>
+          `;
+        }).join("");
+
+        els.stageBox.innerHTML = `
+          <svg class="stage-svg" viewBox="0 0 680 264" role="img" aria-label="Alur 4 langkah pemeriksaan dokter mata dan fakta kacamata kuning">
+            <rect width="680" height="264" fill="${pal.bg}"/>
+            <text x="24" y="34" fill="${pal.text}" font-size="15" font-weight="800">4 Langkah Pemeriksaan di Poli Mata</text>
+            ${cardsSvg}
+
+            <!-- Lencana Fakta Kacamata Kuning -->
+            <rect x="24" y="196" width="632" height="52" rx="12" fill="${pal.surface}" stroke="${pal.warning}" stroke-width="${2.4 * sw}" stroke-dasharray="8 4"/>
+            <!-- Ikon Kacamata Kuning Dicoret -->
+            <g transform="translate(46, 210)">
+              <rect x="0" y="4" width="22" height="14" rx="4" fill="rgba(250, 204, 21, 0.35)" stroke="#facc15" stroke-width="${2 * sw}"/>
+              <rect x="28" y="4" width="22" height="14" rx="4" fill="rgba(250, 204, 21, 0.35)" stroke="#facc15" stroke-width="${2 * sw}"/>
+              <line x1="22" y1="10" x2="28" y2="10" stroke="#facc15" stroke-width="${2 * sw}"/>
+              <line x1="-2" y1="22" x2="52" y2="0" stroke="${pal.warning}" stroke-width="${3 * sw}" stroke-linecap="round"/>
+            </g>
+            <text x="114" y="218" fill="${pal.warning}" font-size="13.5" font-weight="800">Fakta: Kacamata Kuning ≠ Obat Silau Malam</text>
+            <text x="114" y="237" fill="${pal.subtext}" font-size="12">Tidak menajamkan penglihatan malam &amp; justru mengurangi cahaya masuk (JAMA Ophthalmology).</text>
+          </svg>
+        `;
+
+        els.stageControls.innerHTML = exams.map((ex, idx) => `
+          <button type="button" class="stage-ctrl-btn" data-s6="${idx}" aria-pressed="${idx === active}">${ex.label}</button>
+        `).join("");
+
+        els.stageCaption.textContent = state.medicalMode ? exams[active].medis : exams[active].awam;
+
+        els.stageControls.querySelectorAll("[data-s6]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.s6Exam = Number(btn.getAttribute("data-s6"));
+            renderStage();
+          });
+        });
+      }
+
+      // BABAK 7: Ilustrasi Menepi Aman + Checklist Visual 3 Tanda Gawat Darurat
+      function renderStage7() {
+        const pal = getPalette();
+        const sw = pal.sw;
+
+        els.stageBox.innerHTML = `
+          <svg class="stage-svg" viewBox="0 0 680 278" role="img" aria-label="Ilustrasi menepi aman di jalan malam dan 3 tanda gawat darurat mata">
+            <rect width="680" height="278" fill="${pal.bg}"/>
+            <text x="24" y="32" fill="${pal.text}" font-size="15" font-weight="800">Segera Menepi Aman Bila Muncul Salah Satu Tanda Ini:</text>
+
+            <!-- Panel Kiri: Ilustrasi Menepi Aman di Bahu Jalan -->
+            <rect x="24" y="50" width="210" height="206" rx="14" fill="${pal.surface}" stroke="${pal.safe}" stroke-width="${2.4 * sw}"/>
+            <!-- Jalan & bahu jalan -->
+            <rect x="44" y="138" width="170" height="68" rx="8" fill="#0b1220"/>
+            <line x1="44" y1="168" x2="214" y2="168" stroke="${pal.outline}" stroke-width="${2 * sw}" stroke-dasharray="8 6"/>
+            <!-- Mobil berhenti di bahu jalan -->
+            <rect x="86" y="174" width="76" height="24" rx="6" fill="${pal.eyeShell}" stroke="${pal.outline}" stroke-width="${1.8 * sw}"/>
+            <circle cx="102" cy="198" r="6" fill="#0f172a" stroke="${pal.outline}" stroke-width="2"/>
+            <circle cx="146" cy="198" r="6" fill="#0f172a" stroke="${pal.outline}" stroke-width="2"/>
+            <!-- Segitiga tanda berhenti aman -->
+            <polygon points="129,68 158,118 100,118" fill="none" stroke="${pal.warning}" stroke-width="${3.2 * sw}" stroke-linejoin="round"/>
+            <line x1="129" y1="84" x2="129" y2="102" stroke="${pal.warning}" stroke-width="${3 * sw}" stroke-linecap="round"/>
+            <circle cx="129" cy="110" r="2.5" fill="${pal.warning}"/>
+            <text x="129" y="232" text-anchor="middle" fill="${pal.safe}" font-size="13.5" font-weight="800">MENEPI AMAN</text>
+            <text x="129" y="248" text-anchor="middle" fill="${pal.subtext}" font-size="11.5">Jangan paksa menyetir</text>
+
+            <!-- Panel Kanan: 3 Checklist Tanda Gawat Darurat -->
+            <!-- Item 1 -->
+            <rect x="252" y="50" width="404" height="62" rx="12" fill="${pal.surface}" stroke="${pal.warning}" stroke-width="${2.4 * sw}" stroke-dasharray="8 4"/>
+            <circle cx="286" cy="81" r="16" fill="none" stroke="${pal.warning}" stroke-width="${2.6 * sw}"/>
+            <circle cx="286" cy="81" r="9" fill="none" stroke="${pal.rayCenter}" stroke-width="${2.2 * sw}"/>
+            <circle cx="286" cy="81" r="3" fill="#ffffff"/>
+            <text x="316" y="75" fill="${pal.text}" font-size="13.5" font-weight="800">1. Cincin Pelangi + Nyeri / Merah / Mual</text>
+            <text x="316" y="96" fill="${pal.subtext}" font-size="12">Waspada serangan glaukoma sudut tertutup akut</text>
+
+            <!-- Item 2 -->
+            <rect x="252" y="122" width="404" height="62" rx="12" fill="${pal.surface}" stroke="${pal.warning}" stroke-width="${2.4 * sw}"/>
+            <circle cx="286" cy="153" r="16" fill="#05080f" stroke="${pal.outline}" stroke-width="${2.4 * sw}"/>
+            <path d="M 286 137 A 16 16 0 0 1 286 169 Z" fill="${pal.warning}"/>
+            <text x="316" y="147" fill="${pal.text}" font-size="13.5" font-weight="800">2. Pandangan Mendadak Gelap</text>
+            <text x="316" y="168" fill="${pal.subtext}" font-size="12">Pada satu atau kedua mata, meski hanya sesaat</text>
+
+            <!-- Item 3 -->
+            <rect x="252" y="194" width="404" height="62" rx="12" fill="${pal.surface}" stroke="${pal.warning}" stroke-width="${2.4 * sw}" stroke-dasharray="3 3"/>
+            <polygon points="288,137 278,154 287,154 282,169 296,151 287,151" transform="translate(0, 72)" fill="${pal.warning}"/>
+            <text x="316" y="219" fill="${pal.text}" font-size="13.5" font-weight="800">3. Kilatan Cahaya / Tirai Hitam</text>
+            <text x="316" y="240" fill="${pal.subtext}" font-size="12">Termasuk pasca-laser Nd:YAG setelah operasi katarak</text>
+          </svg>
+        `;
+
+        els.stageControls.innerHTML = "";
+        els.stageCaption.textContent = "Bila mengalami salah satu dari 3 tanda di atas, segera menepi ke tempat aman dan cari pertolongan dokter mata / IGD.";
+      }
+
+      function renderStage() {
+        stopCanvasAnim();
+        switch (state.step) {
+          case 0: renderStage1(); break;
+          case 1: renderStage2(); break;
+          case 2: renderStage3(); break;
+          case 3: renderStage4(); break;
+          case 4: renderStage5(); break;
+          case 5: renderStage6(); break;
+          case 6: renderStage7(); break;
+        }
+      }
+
+      /* =======================================================
+         RENDER UI KESELURUHAN
+      ======================================================= */
+      function renderStepDots() {
+        els.stepDots.innerHTML = STEPS.map((s, idx) => {
+          const isCurrent = idx === state.step;
+          const isLansiaHighlight = state.segment === "lansia" && idx === 4;
+          return `
+            <button
+              type="button"
+              class="step-dot ${isLansiaHighlight ? "highlight-lansia" : ""}"
+              data-step-idx="${idx}"
+              aria-current="${isCurrent ? "step" : "false"}"
+              aria-label="Tahap ${s.id}: ${s.shortLabel}${isLansiaHighlight ? " — Penting untuk Pasca-Operasi Katarak" : ""}"
+              title="Tahap ${s.id}: ${s.shortLabel}"
+            >${s.id}</button>
+          `;
+        }).join("");
+
+        els.stepDots.querySelectorAll(".step-dot").forEach((dot) => {
+          dot.addEventListener("click", () => {
+            goToStep(Number(dot.getAttribute("data-step-idx")));
+          });
+        });
+      }
+
+      function renderStoryContent() {
+        const cur = STEPS[state.step];
+        els.stepCounter.textContent = `Tahap ${cur.id} dari ${STEPS.length}`;
+        els.progressFill.style.width = `${((state.step + 1) / STEPS.length) * 100}%`;
+
+        // Badges
+        const badges = [];
+        badges.push(`<span class="story-badge">${state.medicalMode ? "Mode Istilah Medis" : "Mode Istilah Awam"}</span>`);
+        if (state.step === 4) {
+          badges.push(`<span class="story-badge badge-priority">★ Penting untuk Pasca-Operasi Katarak</span>`);
+        }
+        els.storyBadges.innerHTML = badges.join("");
+
+        els.storyTitle.textContent = state.medicalMode ? cur.titleMedis : cur.titleAwam;
+        els.storyText.textContent = state.medicalMode ? cur.textMedis : cur.textAwam;
+
+        // Sinkronisasi Panduan Bicara Keluarga/Nakes
+        els.familyStepNum.textContent = String(cur.id);
+        els.familyQuote.textContent = cur.familyGuide;
+
+        // Status tombol navigasi
+        els.btnPrev.disabled = state.step === 0;
+        els.btnNext.disabled = state.step === STEPS.length - 1;
+        els.btnNext.innerHTML = state.step === STEPS.length - 1
+          ? 'Selesai <span aria-hidden="true">&#10003;</span>'
+          : 'Lanjut <span aria-hidden="true">&rarr;</span>';
+
+        renderStepDots();
+        renderStage();
+      }
+
+      function renderSegmentUI() {
+        const isLansia = state.segment === "lansia";
+        els.tabDewasa.setAttribute("aria-selected", String(!isLansia));
+        els.tabLansia.setAttribute("aria-selected", String(isLansia));
+
+        if (isLansia) {
+          els.segmentDesc.innerHTML =
+            "<strong>Fokus Lansia &amp; Keluarga:</strong> Menyoroti katarak, glaukoma sudut tertutup, dan <strong>Tahap 5 (Pasca-Operasi Katarak: Selaput Keruh PCO &amp; Lensa Multifokal)</strong>. Kotak Panduan Bicara Keluarga dibuka otomatis di bawah cerita.";
+          els.segmentJumps.innerHTML = `
+            <button type="button" class="quick-jump-btn" data-jump-step="3">Katarak &amp; Glaukoma (Tahap 4)</button>
+            <button type="button" class="quick-jump-btn" data-jump-step="4">★ Penting: Pasca-Operasi Katarak (Tahap 5)</button>
+          `;
+          // Buka otomatis & beri sorotan pada Panduan Bicara Keluarga
+          state.familyCollapsed = false;
+          els.familyGuide.classList.add("lansia-emphasis");
+          syncFamilyBox();
+        } else {
+          els.segmentDesc.innerHTML =
+            "<strong>Fokus Pengemudi Dewasa:</strong> Menyoroti kelelahan visual malam, mata silinder, mata kering, efek aberasi sferis saat pupil melebar, dan perubahan kornea pasca-LASIK/PRK.";
+          els.segmentJumps.innerHTML = `
+            <button type="button" class="quick-jump-btn" data-jump-step="1">Pupil Malam (Tahap 2)</button>
+            <button type="button" class="quick-jump-btn" data-jump-step="2">Silinder &amp; Mata Kering (Tahap 3)</button>
+          `;
+          els.familyGuide.classList.remove("lansia-emphasis");
+        }
+
+        els.segmentJumps.querySelectorAll("[data-jump-step]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            goToStep(Number(btn.getAttribute("data-jump-step")));
+            els.storyCard.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        renderStepDots();
+      }
+
+      function syncFamilyBox() {
+        els.familyGuide.setAttribute("data-collapsed", String(state.familyCollapsed));
+        els.familyToggleBtn.setAttribute("aria-expanded", String(!state.familyCollapsed));
+        els.familyToggleBtn.textContent = state.familyCollapsed ? "Tampilkan" : "Sembunyikan";
+      }
+
+      function renderFAQs() {
+        els.faqList.innerHTML = FAQS.map((item, idx) => `
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" id="faq-btn-${idx}" aria-expanded="false" aria-controls="faq-panel-${idx}">
+              <span>${idx + 1}. ${item.q}</span>
+              <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-${idx}" role="region" aria-labelledby="faq-btn-${idx}" hidden>
+              ${item.a}
+            </div>
+          </div>
+        `).join("");
+
+        els.faqList.querySelectorAll(".faq-trigger").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const expanded = btn.getAttribute("aria-expanded") === "true";
+            const panel = document.getElementById(btn.getAttribute("aria-controls"));
+            btn.setAttribute("aria-expanded", String(!expanded));
+            panel.hidden = expanded;
+          });
+        });
+      }
+
+      function goToStep(newIndex) {
+        const clamped = Math.max(0, Math.min(STEPS.length - 1, newIndex));
+        if (clamped === state.step && els.storyTitle.textContent) return;
+        state.step = clamped;
+        renderStoryContent();
+      }
+
+      /* =======================================================
+         EVENT LISTENERS (TOGGLE, TAB, NAVIGASI, SWIPE, KEYBOARD)
+      ======================================================= */
+      els.toggleMedical.addEventListener("click", () => {
+        state.medicalMode = !state.medicalMode;
+        els.toggleMedical.setAttribute("aria-pressed", String(state.medicalMode));
+        els.labelMedicalState.textContent = state.medicalMode ? "Aktif: Istilah Medis" : "Aktif: Istilah Awam";
+        els.modeIndicator.textContent = state.medicalMode ? "Mode: Istilah Medis" : "Mode: Istilah Awam";
+        renderStoryContent();
+      });
+
+      els.toggleLowVision.addEventListener("click", () => {
+        state.lowVision = !state.lowVision;
+        els.toggleLowVision.setAttribute("aria-pressed", String(state.lowVision));
+        els.html.setAttribute("data-low-vision", String(state.lowVision));
+        renderStage();
+      });
+
+      els.toggleColorblind.addEventListener("click", () => {
+        state.colorblind = !state.colorblind;
+        els.toggleColorblind.setAttribute("aria-pressed", String(state.colorblind));
+        els.html.setAttribute("data-colorblind", String(state.colorblind));
+        renderStage();
+      });
+
+      els.tabDewasa.addEventListener("click", () => {
+        state.segment = "dewasa";
+        renderSegmentUI();
+      });
+
+      els.tabLansia.addEventListener("click", () => {
+        state.segment = "lansia";
+        renderSegmentUI();
+      });
+
+      els.btnPrev.addEventListener("click", () => goToStep(state.step - 1));
+      els.btnNext.addEventListener("click", () => goToStep(state.step + 1));
+
+      els.familyToggleBtn.addEventListener("click", () => {
+        state.familyCollapsed = !state.familyCollapsed;
+        syncFamilyBox();
+      });
+
+      // Dukungan Keyboard Panah Kiri / Kanan
+      document.addEventListener("keydown", (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        if (e.key === "ArrowRight") {
+          goToStep(state.step + 1);
+        } else if (e.key === "ArrowLeft") {
+          goToStep(state.step - 1);
+        }
+      });
+
+      // Dukungan Gestur Geser (Touch Swipe) pada Kartu Cerita
+      let touchStartX = 0;
+      let touchStartY = 0;
+      els.storyCard.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      els.storyCard.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          if (dx < 0) goToStep(state.step + 1);
+          else goToStep(state.step - 1);
+        }
+      }, { passive: true });
+
+      // Responsif saat ukuran layar berubah (khusus kanvas Babak 1)
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        if (state.step !== 0) return;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => renderStage(), 180);
+      });
+
+      /* =======================================================
+         INISIALISASI AWAL
+      ======================================================= */
+      renderFAQs();
+      renderSegmentUI();
+      renderStoryContent();
+    })();
+  </script>
+</body>
+</html>

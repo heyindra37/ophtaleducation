@@ -24,7 +24,7 @@ Hubungkan repository melalui dashboard Vercel setelah perubahan disetujui dan di
 ## Lingkup preview
 
 - Landing page responsif, navigasi, FAQ, pencarian dan filter topik.
-- Materi interaktif Floaters & PVD dari HTML dokter, diikuti enam kartu contoh; tiga ditampilkan pada tampilan awal.
+- Materi interaktif Floaters & PVD serta Silau & Gelap Saat Berkendara Malam dari HTML dokter, diikuti enam kartu contoh; tiga ditampilkan pada tampilan awal.
 - Contoh carousel dengan tombol, panah keyboard, dan gestur geser.
 - Contoh animasi respons pupil terhadap intensitas cahaya.
 - Ilustrasi SVG lokal, tanpa ketergantungan gambar atau font eksternal.
