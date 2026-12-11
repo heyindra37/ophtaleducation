@@ -512,6 +512,61 @@
       border-color: var(--primary);
     }
 
+    /* Dua mata: pemilih mata, panel aktif, input aksis */
+    .eye-panel.eye-active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    .eye-diff-note {
+      font-size: 0.78em;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .diagram-eye-label {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.9em;
+    }
+
+    .axis-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .axis-input-row input[type="range"] {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .axis-number-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .axis-number-wrap input {
+      width: 4.2em;
+      padding: 4px 6px;
+      border: var(--border-width) solid var(--border-color);
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 800;
+      color: var(--text-main);
+      background: var(--bg-card);
+      text-align: right;
+    }
+
+    .axis-number-wrap input:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 1px;
+    }
+
     /* Glasses CTA Row */
     .glasses-cta-row {
       margin-top: 10px;
@@ -990,43 +1045,51 @@
       }
     }
 
-    /* Tata letak layar lebar: simulator dan gambar normal muat dalam satu layar tanpa menggulir */
+    /* Tata letak layar lebar: gambar normal + mata kanan + mata kiri muat dalam satu layar,
+       narasi dan pengaturan berada di kolom kanan */
     @media (min-width: 1000px) {
-      .container { padding: 12px 18px 24px; }
+      .top-bar-inner { padding: 6px 18px; }
+      .container { padding: 10px 18px 24px; }
       .hero-header { display: none; }
       .stepper-card { padding: 6px 10px; margin-bottom: 8px; }
       .stepper-top { display: none; }
       .stage-hint { display: none; }
       .progress-track { display: none; }
       .step-pill { padding: 5px 6px; flex-direction: row; justify-content: center; gap: 6px; }
-      .story-card { padding: 10px 14px; }
-      .story-header {
-        display: grid;
-        grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.6fr);
-        column-gap: 16px;
-        align-items: center;
-        margin-bottom: 10px;
-      }
-      .story-badge { margin-bottom: 4px; }
-      .story-title { grid-column: 1; margin: 0; font-size: 1.2em; }
-      .story-narration { grid-column: 2; grid-row: 1 / span 2; padding: 10px 14px; font-size: 0.95em; }
-      .simulator-area { margin-top: 0; }
-      .visuals-stack {
+
+      .story-card {
+        padding: 10px 14px;
         display: grid;
         grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
-        gap: 12px;
+        grid-template-rows: auto auto auto auto 1fr;
+        column-gap: 12px;
+        row-gap: 10px;
         align-items: start;
       }
-      .head-to-head-wrap { gap: 10px; }
-      .panel-header { padding: 6px 12px; }
-      .vision-canvas { height: clamp(140px, calc((100dvh - 440px) / 2), 250px); }
-      .eye-canvas { height: clamp(130px, calc(100dvh - 600px), 260px); }
-      body.mode-low-vision .vision-canvas { height: clamp(170px, calc((100dvh - 400px) / 2), 280px); }
-      body.mode-low-vision .eye-canvas { height: clamp(170px, calc(100dvh - 540px), 290px); }
-      .visuals-stack > .controls-panel { grid-column: 2; grid-row: 1; }
-      .visuals-stack > .head-to-head-wrap { grid-column: 1; grid-row: 1 / span 2; }
-      .visuals-stack > .panel-box { grid-column: 2; grid-row: 2; }
-      .controls-grid { grid-template-columns: 1fr; }
+      .story-card > * { grid-column: 1 / -1; }
+      .story-card > .simulator-area:not(.hidden),
+      .story-card .visuals-stack { display: contents; }
+      /* Kolom kanan: judul babak, pengaturan, narasi, diagram. Kolom kiri: tiga gambar. */
+      .story-card > .story-header { display: contents; }
+      .story-card .head-to-head-wrap { grid-column: 1; grid-row: 1 / span 5; }
+      .story-card .story-badge { grid-column: 2; grid-row: 1; justify-self: start; margin: 0; }
+      .story-card .story-title { grid-column: 2; grid-row: 2; margin: 0; font-size: 1.12em; }
+      .story-card .controls-panel { grid-column: 2; grid-row: 3; }
+      .story-card .story-narration { grid-column: 2; grid-row: 4; }
+      .story-card .visuals-stack > .panel-box { grid-column: 2; grid-row: 5; }
+      .story-card:has(> .simulator-area.hidden) .story-header > * { grid-column: 1 / -1; grid-row: auto; }
+      .story-narration { padding: 8px 12px; font-size: 0.88em; line-height: 1.5; }
+
+      .head-to-head-wrap { gap: 8px; }
+      .panel-header { padding: 4px 12px; }
+      .head-to-head-wrap .panel-header { flex-wrap: nowrap; }
+      .head-to-head-wrap .panel-title { white-space: nowrap; }
+      .head-to-head-wrap .panel-tag { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+      .vision-canvas { height: clamp(120px, calc((100dvh - 320px) / 3), 230px); }
+      body.mode-low-vision .vision-canvas { height: clamp(130px, calc((100dvh - 330px) / 3), 250px); }
+      .eye-canvas { height: 220px; }
+      body.mode-low-vision .eye-canvas { height: 250px; }
+      .controls-grid { grid-template-columns: 1fr; gap: 8px; }
     }
   </style>
 </head>
@@ -1112,20 +1175,37 @@
               </div>
             </div>
 
-            <!-- Bottom Panel: Simulated Vision -->
-            <div class="panel-box">
+            <!-- Simulated Vision: Mata Kanan -->
+            <div class="panel-box eye-panel" id="panelOD">
               <div class="panel-header">
-                <span class="panel-title" id="simPanelTitle">
+                <span class="panel-title">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
                     <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
                     <circle cx="12" cy="12" r="3"/>
                   </svg>
-                  <span id="simPanelTitleText">Simulasi Penglihatan Pasien</span>
+                  <span id="titleOD">Mata Kanan (OD)</span>
                 </span>
-                <span id="simPanelTag" class="panel-tag">Kondisi: Normal (0.00 D)</span>
+                <span id="tagOD" class="panel-tag">Normal (0.00 D)</span>
               </div>
               <div class="vision-canvas-wrap">
-                <canvas id="canvasSim" class="vision-canvas" aria-label="Simulasi penglihatan pasien sesuai ukuran dioptri dan status kacamata"></canvas>
+                <canvas id="canvasOD" class="vision-canvas" aria-label="Simulasi penglihatan mata kanan sesuai ukuran dioptri dan status kacamata"></canvas>
+              </div>
+            </div>
+
+            <!-- Simulated Vision: Mata Kiri -->
+            <div class="panel-box eye-panel" id="panelOS">
+              <div class="panel-header">
+                <span class="panel-title">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <span id="titleOS">Mata Kiri (OS)</span>
+                </span>
+                <span id="tagOS" class="panel-tag">Normal (0.00 D)</span>
+              </div>
+              <div class="vision-canvas-wrap">
+                <canvas id="canvasOS" class="vision-canvas" aria-label="Simulasi penglihatan mata kiri sesuai ukuran dioptri dan status kacamata"></canvas>
               </div>
             </div>
           </div>
@@ -1133,6 +1213,19 @@
           <!-- Compact Interactive Controls Panel (Directly below simulated vision) -->
           <div id="controlsPanel" class="controls-panel no-swipe">
             <div class="controls-grid">
+              <!-- Eye Target Selector -->
+              <div id="ctrlEye" class="control-block">
+                <div class="control-label-row">
+                  <span class="control-label" id="labelEye">Atur ukuran untuk</span>
+                  <span id="eyeDiffNote" class="eye-diff-note" hidden>Kanan &amp; kiri berbeda</span>
+                </div>
+                <div class="axis-buttons eye-buttons" id="eyeButtons" role="group" aria-labelledby="labelEye">
+                  <button type="button" class="chip-btn" data-eye="both" aria-pressed="true">Kedua Mata</button>
+                  <button type="button" class="chip-btn" data-eye="od" aria-pressed="false">Mata Kanan (OD)</button>
+                  <button type="button" class="chip-btn" data-eye="os" aria-pressed="false">Mata Kiri (OS)</button>
+                </div>
+              </div>
+
               <!-- Sphere Slider -->
               <div id="ctrlSphere" class="control-block">
                 <div class="control-label-row">
@@ -1163,7 +1256,7 @@
               <!-- Axis Picker -->
               <div id="ctrlAxis" class="control-block">
                 <div class="control-label-row">
-                  <span class="control-label">Arah Aksis Silinder</span>
+                  <label for="sliderAxis" class="control-label">Arah Aksis Silinder</label>
                   <span id="valAxis" class="diopter-readout">90°</span>
                 </div>
                 <div class="axis-buttons" id="axisButtons" role="group" aria-label="Pilih sudut aksis silinder">
@@ -1172,6 +1265,18 @@
                   <button type="button" class="chip-btn active" data-axis="90">90°</button>
                   <button type="button" class="chip-btn" data-axis="135">135°</button>
                   <button type="button" class="chip-btn" data-axis="180">180°</button>
+                </div>
+                <div class="axis-input-row">
+                  <input type="range" id="sliderAxis" min="0" max="180" step="1" value="90" aria-describedby="axisHint" />
+                  <span class="axis-number-wrap">
+                    <input type="number" id="inputAxis" min="0" max="180" step="1" value="90" inputmode="numeric" aria-label="Aksis silinder dalam derajat (0 sampai 180)" />
+                    <span aria-hidden="true">°</span>
+                  </span>
+                </div>
+                <div class="slider-scale" id="axisHint">
+                  <span>0°</span>
+                  <span>90°</span>
+                  <span>180°</span>
                 </div>
               </div>
 
@@ -1185,6 +1290,7 @@
                   <button type="button" class="chip-btn" data-preset="minus-silinder">Minus + Silinder</button>
                   <button type="button" class="chip-btn" data-preset="plus-anak">Plus Anak</button>
                   <button type="button" class="chip-btn" data-preset="silinder-tinggi">Silinder Tinggi</button>
+                  <button type="button" class="chip-btn" data-preset="beda-kanan-kiri">Beda Kanan-Kiri</button>
                 </div>
               </div>
             </div>
@@ -1210,6 +1316,7 @@
                   <path d="M3 12h18"/>
                 </svg>
                 Diagram Optik Penampang Bola Mata
+                <span id="diagramEyeLabel" class="diagram-eye-label">• Mata Kanan (OD)</span>
               </span>
               <span id="diagramTag" class="panel-tag">Sinar Cahaya Jatuh Tepat di Retina</span>
             </div>
@@ -1370,7 +1477,10 @@
           mode: 'bebas',
           defaultSphere: -3.0,
           defaultCyl: -1.5,
-          defaultAxis: 90
+          defaultAxis: 90,
+          // Mata kiri dibuat berbeda agar terlihat bahwa ukuran kanan & kiri bisa tidak sama
+          defaultOS: { sphere: -1.5, cyl: -0.75, axis: 180 },
+          defaultTarget: 'od'
         },
         {
           id: 6,
@@ -1420,12 +1530,18 @@
         }
       ];
 
+      // Setiap preset berisi ukuran mata kanan (od) dan mata kiri (os)
       const PRESETS = {
-        'minus-ringan': { sphere: -1.5, cyl: 0, axis: 90 },
-        'minus-silinder': { sphere: -3.0, cyl: -1.5, axis: 90 },
-        'plus-anak': { sphere: 3.0, cyl: 0, axis: 90 },
-        'silinder-tinggi': { sphere: 0, cyl: -3.0, axis: 45 }
+        'minus-ringan': { od: { sphere: -1.5, cyl: 0, axis: 90 }, os: { sphere: -1.5, cyl: 0, axis: 90 } },
+        'minus-silinder': { od: { sphere: -3.0, cyl: -1.5, axis: 90 }, os: { sphere: -3.0, cyl: -1.5, axis: 90 } },
+        'plus-anak': { od: { sphere: 3.0, cyl: 0, axis: 90 }, os: { sphere: 3.0, cyl: 0, axis: 90 } },
+        'silinder-tinggi': { od: { sphere: 0, cyl: -3.0, axis: 45 }, os: { sphere: 0, cyl: -3.0, axis: 135 } },
+        'beda-kanan-kiri': { od: { sphere: -4.0, cyl: -0.5, axis: 180 }, os: { sphere: -0.5, cyl: 0, axis: 90 } }
       };
+
+      const EYE_KEYS = ['od', 'os'];
+      const EYE_NAMES = { od: 'Mata Kanan', os: 'Mata Kiri' };
+      const EYE_SHORT = { od: 'OD', os: 'OS' };
 
       /* ============================================================
          2. APPLICATION STATE & SMOOTH ANIMATION INTERPOLATION
@@ -1435,25 +1551,23 @@
         medicalMode: false,
         lowVision: false,
         colorblind: false,
-        sphere: 0,
-        cyl: 0,
-        axis: 90,
+        eyes: {
+          od: { sphere: 0, cyl: 0, axis: 90 },
+          os: { sphere: 0, cyl: 0, axis: 90 }
+        },
+        target: 'both', // 'both' | 'od' | 'os' — mata yang diatur oleh slider
         wearingGlasses: false,
         guideOpen: true,
         openFaqs: { 0: true }
       };
 
-      // Smoothly interpolated animation values
-      const anim = {
-        farBlur: 0,
-        nearBlur: 0,
-        cylStrength: 0,
-        axisDeg: 90,
-        sphereVisual: 0,
-        cylVisual: 0,
-        glassesProgress: 0,
-        rafId: null
-      };
+      // Smoothly interpolated animation values, satu set per mata
+      function makeAnim() {
+        return { farBlur: 0, nearBlur: 0, cylStrength: 0, axisDeg: 90, sphereVisual: 0, cylVisual: 0, glassesProgress: 0 };
+      }
+      const animEyes = { od: makeAnim(), os: makeAnim() };
+      const ANIM_KEYS = ['farBlur', 'nearBlur', 'cylStrength', 'axisDeg', 'sphereVisual', 'cylVisual', 'glassesProgress'];
+      let rafId = null;
 
       // Offscreen buffers for crisp scene rendering
       const offFar = document.createElement('canvas');
@@ -1491,6 +1605,12 @@
         ctrlAxis: document.getElementById('ctrlAxis'),
         valAxis: document.getElementById('valAxis'),
         axisButtons: document.getElementById('axisButtons'),
+        sliderAxis: document.getElementById('sliderAxis'),
+        inputAxis: document.getElementById('inputAxis'),
+        ctrlEye: document.getElementById('ctrlEye'),
+        eyeButtons: document.getElementById('eyeButtons'),
+        eyeDiffNote: document.getElementById('eyeDiffNote'),
+        diagramEyeLabel: document.getElementById('diagramEyeLabel'),
         ctrlPresets: document.getElementById('ctrlPresets'),
         presetButtons: document.getElementById('presetButtons'),
         glassesCtaRow: document.getElementById('glassesCtaRow'),
@@ -1498,12 +1618,13 @@
         btnGlassesText: document.getElementById('btnGlassesText'),
         statusPill: document.getElementById('statusPill'),
         statusText: document.getElementById('statusText'),
-        simPanelTitleText: document.getElementById('simPanelTitleText'),
-        simPanelTag: document.getElementById('simPanelTag'),
+        panel: { od: document.getElementById('panelOD'), os: document.getElementById('panelOS') },
+        eyeTitle: { od: document.getElementById('titleOD'), os: document.getElementById('titleOS') },
+        eyeTag: { od: document.getElementById('tagOD'), os: document.getElementById('tagOS') },
         diagramTag: document.getElementById('diagramTag'),
         corneaCompare: document.getElementById('corneaCompare'),
         canvasNormal: document.getElementById('canvasNormal'),
-        canvasSim: document.getElementById('canvasSim'),
+        canvasEyes: { od: document.getElementById('canvasOD'), os: document.getElementById('canvasOS') },
         canvasEye: document.getElementById('canvasEye'),
         stage6Area: document.getElementById('stage6Area'),
         faqList: document.getElementById('faqList'),
@@ -1523,10 +1644,27 @@
         return (num > 0 ? '+' : '') + num.toFixed(2) + ' D';
       }
 
-      function getOpticalTargets() {
+      // Mata yang ukurannya ditampilkan di slider & diagram (kanan bila "Kedua Mata")
+      function editEye() {
+        return state.target === 'os' ? 'os' : 'od';
+      }
+
+      // Mata yang diubah oleh slider/tombol
+      function targetEyes() {
+        return state.target === 'both' ? EYE_KEYS : [state.target];
+      }
+
+      function normalizeAxis(v) {
+        let n = Math.round(Number(v));
+        if (!isFinite(n)) n = 90;
+        return Math.max(0, Math.min(180, n));
+      }
+
+      function getOpticalTargets(eyeKey) {
         const stage = STAGES[state.stageIndex];
-        const sphere = stage.mode === 'normal' ? 0 : state.sphere;
-        const cyl = stage.mode === 'normal' ? 0 : state.cyl;
+        const eye = state.eyes[eyeKey];
+        const sphere = stage.mode === 'normal' ? 0 : eye.sphere;
+        const cyl = stage.mode === 'normal' ? 0 : eye.cyl;
         const wearing = stage.mode === 'normal' ? false : state.wearingGlasses;
 
         let targetFarBlur = 0;
@@ -1557,7 +1695,7 @@
           farBlur: targetFarBlur,
           nearBlur: targetNearBlur,
           cylStrength: targetCylStrength,
-          axisDeg: state.axis,
+          axisDeg: eye.axis,
           sphereVisual: sphere,
           cylVisual: cyl,
           glassesProgress: wearing ? 1 : 0
@@ -1815,27 +1953,17 @@
         ctx.strokeStyle = state.lowVision ? '#000000' : '#cbd5e1';
         ctx.stroke();
 
-        // Decorative book header bar
+        // Decorative book header bar (lebih tipis bila gambar pendek)
+        const headerH = h < 190 ? 22 : 30;
         ctx.fillStyle = state.colorblind ? '#0072B2' : '#1463a5';
-        roundRectTop(ctx, cardX, cardY, cardW, 30, 10);
+        roundRectTop(ctx, cardX, cardY, cardW, headerH, 10);
         ctx.fill();
 
         ctx.fillStyle = '#ffffff';
-        ctx.font = '800 ' + (state.lowVision ? 14 : 13) + 'px system-ui, sans-serif';
+        ctx.font = '800 ' + (headerH < 30 ? 11.5 : (state.lowVision ? 14 : 13)) + 'px system-ui, sans-serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText('Kartu Baca Jarak Dekat', cardX + 12, cardY + 15);
-
-        // 3 clear Indonesian sentences wrapped neatly
-        const fontSize = state.lowVision
-          ? Math.max(14, Math.min(17, Math.round(w * 0.040)))
-          : Math.max(12, Math.min(14.5, Math.round(w * 0.034)));
-        const lineHeight = Math.round(fontSize * 1.38);
-
-        ctx.fillStyle = '#111827';
-        ctx.font = '600 ' + fontSize + 'px system-ui, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'top';
+        ctx.fillText('Kartu Baca Jarak Dekat', cardX + 12, cardY + headerH / 2);
 
         const lines = [
           'Membaca buku dengan cahaya cukup membantu mata tetap nyaman.',
@@ -1843,13 +1971,52 @@
           'Periksa mata secara berkala agar penglihatan tetap tajam.'
         ];
 
-        let curY = cardY + 38;
+        // 3 clear Indonesian sentences wrapped neatly; kecilkan huruf bila tidak muat
         const maxTextW = cardW - 24;
+        const textTop = cardY + headerH + 7;
+        const textBottom = cardY + cardH - 6;
+        let fontSize = state.lowVision
+          ? Math.max(14, Math.min(17, Math.round(w * 0.040)))
+          : Math.max(12, Math.min(14.5, Math.round(w * 0.034)));
+        let lineHeight = Math.round(fontSize * 1.38);
+        while (fontSize > 8.5) {
+          ctx.font = '600 ' + fontSize + 'px system-ui, sans-serif';
+          lineHeight = Math.round(fontSize * 1.32);
+          let total = 0;
+          for (let i = 0; i < lines.length; i++) {
+            total += countWrappedLines(ctx, lines[i], maxTextW) * lineHeight + Math.round(fontSize * 0.30);
+          }
+          if (textTop + total <= textBottom + Math.round(fontSize * 0.30)) break;
+          fontSize -= 0.5;
+        }
+
+        ctx.fillStyle = '#111827';
+        ctx.font = '600 ' + fontSize + 'px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+
+        let curY = textTop;
         for (let i = 0; i < lines.length; i++) {
           curY = wrapCanvasText(ctx, lines[i], cardX + 12, curY, maxTextW, lineHeight);
           curY += Math.round(fontSize * 0.30);
           if (curY > cardY + cardH - 10) break;
         }
+      }
+
+      function countWrappedLines(ctx, text, maxWidth) {
+        const words = text.split(' ');
+        let line = '';
+        let count = 0;
+        for (let i = 0; i < words.length; i++) {
+          const testLine = line + (line ? ' ' : '') + words[i];
+          if (ctx.measureText(testLine).width > maxWidth && line) {
+            count++;
+            line = words[i];
+          } else {
+            line = testLine;
+          }
+        }
+        return count + (line ? 1 : 0);
       }
 
       function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
@@ -2022,27 +2189,31 @@
         }
         ctxN.stroke();
 
-        // 2) Simulated Vision Canvas
-        const ctxS = prepCanvas(el.canvasSim);
-        compositeHalf(ctxS, offFar, 0, 0, farW, farH, anim.farBlur, anim.cylStrength, anim.axisDeg);
-        compositeHalf(ctxS, offNear, nearX, nearY, nearW, nearH, anim.nearBlur, anim.cylStrength, anim.axisDeg);
-        ctxS.strokeStyle = dividerColor;
-        ctxS.lineWidth = state.lowVision ? 3 : 2;
-        ctxS.beginPath();
-        if (isStacked) {
-          ctxS.moveTo(0, farH);
-          ctxS.lineTo(w, farH);
-        } else {
-          ctxS.moveTo(farW, 0);
-          ctxS.lineTo(farW, h);
-        }
-        ctxS.stroke();
+        // 2) Simulated Vision Canvas — mata kanan & mata kiri
+        EYE_KEYS.forEach(function (key) {
+          const a = animEyes[key];
+          const ctxS = prepCanvas(el.canvasEyes[key]);
+          compositeHalf(ctxS, offFar, 0, 0, farW, farH, a.farBlur, a.cylStrength, a.axisDeg);
+          compositeHalf(ctxS, offNear, nearX, nearY, nearW, nearH, a.nearBlur, a.cylStrength, a.axisDeg);
+          ctxS.strokeStyle = dividerColor;
+          ctxS.lineWidth = state.lowVision ? 3 : 2;
+          ctxS.beginPath();
+          if (isStacked) {
+            ctxS.moveTo(0, farH);
+            ctxS.lineTo(w, farH);
+          } else {
+            ctxS.moveTo(farW, 0);
+            ctxS.lineTo(farW, h);
+          }
+          ctxS.stroke();
+        });
       }
 
       /* ============================================================
          7. ANIMATED OPTICAL EYE CROSS-SECTION DIAGRAM (HiDPI CANVAS)
          ============================================================ */
       function renderEyeDiagram() {
+        const anim = animEyes[editEye()];
         const rect = el.canvasEye.getBoundingClientRect();
         if (rect.width < 10 || rect.height < 10) return;
 
@@ -2347,49 +2518,35 @@
          8. SMOOTH ANIMATION LOOP (NO FLASHING, BATTERY-FRIENDLY)
          ============================================================ */
       function startSmoothAnimation() {
-        if (anim.rafId !== null) return;
+        if (rafId !== null) return;
 
         function tick() {
-          const target = getOpticalTargets();
           const ease = 0.18;
+          let settled = true;
 
-          anim.farBlur += (target.farBlur - anim.farBlur) * ease;
-          anim.nearBlur += (target.nearBlur - anim.nearBlur) * ease;
-          anim.cylStrength += (target.cylStrength - anim.cylStrength) * ease;
-          anim.axisDeg += (target.axisDeg - anim.axisDeg) * ease;
-          anim.sphereVisual += (target.sphereVisual - anim.sphereVisual) * ease;
-          anim.cylVisual += (target.cylVisual - anim.cylVisual) * ease;
-          anim.glassesProgress += (target.glassesProgress - anim.glassesProgress) * ease;
+          EYE_KEYS.forEach(function (key) {
+            const target = getOpticalTargets(key);
+            const a = animEyes[key];
+            ANIM_KEYS.forEach(function (k) {
+              a[k] += (target[k] - a[k]) * ease;
+              const tol = k === 'axisDeg' ? 0.2 : (k === 'farBlur' || k === 'nearBlur' || k === 'cylStrength') ? 0.02 : 0.01;
+              if (Math.abs(target[k] - a[k]) >= tol) settled = false;
+            });
+          });
+
+          if (settled) {
+            EYE_KEYS.forEach(function (key) {
+              const target = getOpticalTargets(key);
+              ANIM_KEYS.forEach(function (k) { animEyes[key][k] = target[k]; });
+            });
+          }
 
           renderVisionCanvases(false);
           renderEyeDiagram();
-
-          const settled =
-            Math.abs(target.farBlur - anim.farBlur) < 0.02 &&
-            Math.abs(target.nearBlur - anim.nearBlur) < 0.02 &&
-            Math.abs(target.cylStrength - anim.cylStrength) < 0.02 &&
-            Math.abs(target.axisDeg - anim.axisDeg) < 0.2 &&
-            Math.abs(target.sphereVisual - anim.sphereVisual) < 0.01 &&
-            Math.abs(target.cylVisual - anim.cylVisual) < 0.01 &&
-            Math.abs(target.glassesProgress - anim.glassesProgress) < 0.01;
-
-          if (!settled) {
-            anim.rafId = requestAnimationFrame(tick);
-          } else {
-            anim.farBlur = target.farBlur;
-            anim.nearBlur = target.nearBlur;
-            anim.cylStrength = target.cylStrength;
-            anim.axisDeg = target.axisDeg;
-            anim.sphereVisual = target.sphereVisual;
-            anim.cylVisual = target.cylVisual;
-            anim.glassesProgress = target.glassesProgress;
-            renderVisionCanvases(false);
-            renderEyeDiagram();
-            anim.rafId = null;
-          }
+          rafId = settled ? null : requestAnimationFrame(tick);
         }
 
-        anim.rafId = requestAnimationFrame(tick);
+        rafId = requestAnimationFrame(tick);
       }
 
       /* ============================================================
@@ -2445,74 +2602,107 @@
         });
       }
 
+      function eyeValues(key) {
+        const stage = STAGES[state.stageIndex];
+        const e = state.eyes[key];
+        return {
+          sph: stage.mode === 'normal' ? 0 : e.sphere,
+          cyl: stage.mode === 'normal' ? 0 : e.cyl,
+          axis: e.axis
+        };
+      }
+
+      function conditionText(v) {
+        const parts = [];
+        if (Math.abs(v.sph) > 0.05) parts.push('Sph ' + formatDiopter(v.sph));
+        if (Math.abs(v.cyl) > 0.05) parts.push('Cyl ' + formatDiopter(v.cyl) + ' × ' + v.axis + '°');
+        return parts.length ? parts.join(' | ') : 'Normal (0.00 D)';
+      }
+
+      // Status penglihatan & label diagram untuk satu mata
+      function eyeStatus(v) {
+        const hasError = Math.abs(v.sph) > 0.05 || Math.abs(v.cyl) > 0.05;
+        if (!hasError || state.wearingGlasses) {
+          return {
+            clear: true,
+            text: 'Fokus Tepat di Retina — Pandangan Jernih!',
+            tag: state.wearingGlasses && hasError ? 'Kacamata Membelokkan Sinar Tepat ke Retina' : 'Sinar Cahaya Jatuh Tepat di Retina'
+          };
+        }
+        if (v.sph < -0.05 && v.cyl < -0.05) return { clear: false, text: 'Jarak Jauh Buram + Berbayang Ganda (Minus & Silinder)', tag: 'Sinar Jatuh di Depan Retina & Terpecah' };
+        if (v.sph > 0.05 && v.cyl < -0.05) return { clear: false, text: 'Bacaan Dekat Buram + Berbayang Ganda (Plus & Silinder)', tag: 'Sinar Jatuh di Belakang Retina & Terpecah' };
+        if (v.sph < -0.05) return { clear: false, text: 'Pemandangan Jauh Buram • Bacaan Dekat Masih Jelas', tag: 'Titik Fokus Jatuh di Depan Retina (Miopia)' };
+        if (v.sph > 0.05) return {
+          clear: false,
+          text: v.sph > 2.0 ? 'Bacaan Dekat Buram & Jarak Jauh Ikut Kabur' : 'Bacaan Dekat Buram • Mata Cepat Lelah',
+          tag: 'Titik Fokus Jatuh di Belakang Retina (Hipermetropia)'
+        };
+        return { clear: false, text: 'Jauh & Dekat Berbayang Ganda (Aksis ' + v.axis + '°)', tag: 'Sinar Terpecah Menjadi Dua Titik Fokus (Astigmatisma)' };
+      }
+
+      function readout(field, fmt) {
+        const a = state.eyes.od[field];
+        const b = state.eyes.os[field];
+        if (state.target !== 'both' || a === b) return fmt(state.eyes[editEye()][field]);
+        return 'Ka ' + fmt(a) + ' / Ki ' + fmt(b);
+      }
+
       function updateStatusAndLabels() {
         const stage = STAGES[state.stageIndex];
-        const sph = stage.mode === 'normal' ? 0 : state.sphere;
-        const cyl = stage.mode === 'normal' ? 0 : state.cyl;
-        const hasError = Math.abs(sph) > 0.05 || Math.abs(cyl) > 0.05;
-        const isClear = !hasError || state.wearingGlasses;
+        const vals = { od: eyeValues('od'), os: eyeValues('os') };
+        const cur = vals[editEye()];
 
-        // Readouts
-        el.valSphere.textContent = formatDiopter(sph);
-        el.valCyl.textContent = 'Cyl ' + formatDiopter(cyl);
-        el.valAxis.textContent = state.axis + '°';
+        // Readouts (bila "Kedua Mata" dan ukurannya berbeda, tampilkan keduanya)
+        el.valSphere.textContent = readout('sphere', function (x) { return formatDiopter(stage.mode === 'normal' ? 0 : x); });
+        el.valCyl.textContent = 'Cyl ' + readout('cyl', function (x) { return formatDiopter(stage.mode === 'normal' ? 0 : x); });
+        el.valAxis.textContent = readout('axis', function (x) { return x + '°'; });
 
-        // Axis active buttons
-        const axisBtns = el.axisButtons.querySelectorAll('.chip-btn');
-        axisBtns.forEach(function (b) {
-          b.classList.toggle('active', Number(b.dataset.axis) === state.axis);
+        // Kontrol aksis (tombol cepat, slider, kotak angka)
+        el.axisButtons.querySelectorAll('.chip-btn').forEach(function (b) {
+          b.classList.toggle('active', Number(b.dataset.axis) === cur.axis);
         });
+        el.sliderAxis.value = String(cur.axis);
+        if (document.activeElement !== el.inputAxis) el.inputAxis.value = String(cur.axis);
+
+        // Pemilih mata
+        el.eyeButtons.querySelectorAll('.chip-btn').forEach(function (b) {
+          const on = b.dataset.eye === state.target;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        const differ = ['sphere', 'cyl', 'axis'].some(function (f) { return state.eyes.od[f] !== state.eyes.os[f]; });
+        el.eyeDiffNote.hidden = !(state.target === 'both' && differ);
 
         // Glasses button
         el.btnGlasses.setAttribute('aria-pressed', state.wearingGlasses ? 'true' : 'false');
         el.btnGlasses.classList.toggle('wearing', state.wearingGlasses);
         el.btnGlassesText.textContent = state.wearingGlasses ? 'Lepas Kacamata' : 'Pasang Kacamata';
 
-        // Panel Title & Tag
-        el.simPanelTitleText.textContent = state.wearingGlasses && hasError
-          ? 'Dengan Kacamata Koreksi'
-          : 'Simulasi Penglihatan Pasien';
+        // Judul & label tiap panel mata
+        EYE_KEYS.forEach(function (key) {
+          const v = vals[key];
+          const hasError = Math.abs(v.sph) > 0.05 || Math.abs(v.cyl) > 0.05;
+          el.eyeTitle[key].textContent = EYE_NAMES[key] + ' (' + EYE_SHORT[key] + ')' + (state.wearingGlasses && hasError ? ' — Dengan Kacamata' : '');
+          el.eyeTag[key].textContent = conditionText(v) + (hasError ? (state.wearingGlasses ? ' (Terkoreksi)' : ' (Tanpa Kacamata)') : '');
+          el.panel[key].classList.toggle('eye-active', stage.mode !== 'normal' && (state.target === 'both' || state.target === key));
+        });
 
-        let condText = 'Normal (0.00 D)';
-        if (hasError) {
-          const parts = [];
-          if (Math.abs(sph) > 0.05) parts.push('Sph ' + formatDiopter(sph));
-          if (Math.abs(cyl) > 0.05) parts.push('Cyl ' + formatDiopter(cyl) + ' × ' + state.axis + '°');
-          condText = parts.join(' | ') + (state.wearingGlasses ? ' (Terkoreksi)' : ' (Tanpa Kacamata)');
-        }
-        el.simPanelTag.textContent = 'Kondisi: ' + condText;
+        // Status pill: satu kalimat bila kedua mata sama, kalau berbeda sebutkan per mata
+        const stOD = eyeStatus(vals.od);
+        const stOS = eyeStatus(vals.os);
+        const stCur = eyeStatus(cur);
+        el.statusPill.className = 'status-pill ' + (stOD.clear && stOS.clear ? 'clear' : 'blur');
+        el.statusText.textContent = stOD.text === stOS.text
+          ? (stage.mode === 'normal' ? '' : 'Kedua mata: ') + stOD.text
+          : 'Kanan: ' + stOD.text + ' • Kiri: ' + stOS.text;
 
-        // Status Pill & Diagram Tag
-        if (isClear) {
-          el.statusPill.className = 'status-pill clear';
-          el.statusText.textContent = 'Fokus Tepat di Retina — Pandangan Jernih!';
-          el.diagramTag.textContent = state.wearingGlasses && hasError
-            ? 'Kacamata Membelokkan Sinar Tepat ke Retina'
-            : 'Sinar Cahaya Jatuh Tepat di Retina';
-        } else {
-          el.statusPill.className = 'status-pill blur';
-          if (sph < -0.05 && cyl < -0.05) {
-            el.statusText.textContent = 'Jarak Jauh Buram + Berbayang Ganda (Minus & Silinder)';
-            el.diagramTag.textContent = 'Sinar Jatuh di Depan Retina & Terpecah';
-          } else if (sph > 0.05 && cyl < -0.05) {
-            el.statusText.textContent = 'Bacaan Dekat Buram + Berbayang Ganda (Plus & Silinder)';
-            el.diagramTag.textContent = 'Sinar Jatuh di Belakang Retina & Terpecah';
-          } else if (sph < -0.05) {
-            el.statusText.textContent = 'Pemandangan Jauh Buram • Bacaan Dekat Masih Jelas';
-            el.diagramTag.textContent = 'Titik Fokus Jatuh di Depan Retina (Miopia)';
-          } else if (sph > 0.05) {
-            el.statusText.textContent = sph > 2.0
-              ? 'Bacaan Dekat Buram & Jarak Jauh Ikut Kabur'
-              : 'Bacaan Dekat Buram • Mata Cepat Lelah';
-            el.diagramTag.textContent = 'Titik Fokus Jatuh di Belakang Retina (Hipermetropia)';
-          } else {
-            el.statusText.textContent = 'Jauh & Dekat Berbayang Ganda (Aksis ' + state.axis + '°)';
-            el.diagramTag.textContent = 'Sinar Terpecah Menjadi Dua Titik Fokus (Astigmatisma)';
-          }
-        }
+        // Diagram mengikuti mata yang sedang diatur
+        el.diagramTag.textContent = stCur.tag;
+        el.diagramEyeLabel.textContent = '• ' + EYE_NAMES[editEye()] + ' (' + EYE_SHORT[editEye()] + ')';
 
         // Cornea basketball vs rugby comparison visible in Babak 4 or when Cyl active in Babak 5
-        const showCornea = stage.mode === 'astigmatisma' || (stage.mode === 'bebas' && Math.abs(cyl) > 0.05);
+        const anyCyl = Math.abs(vals.od.cyl) > 0.05 || Math.abs(vals.os.cyl) > 0.05;
+        const showCornea = stage.mode === 'astigmatisma' || (stage.mode === 'bebas' && anyCyl);
         el.corneaCompare.classList.toggle('visible', showCornea);
       }
 
@@ -2539,6 +2729,7 @@
         el.ctrlAxis.classList.toggle('hidden', stage.mode === 'miopia' || stage.mode === 'hipermetropia' || stage.mode === 'normal');
         el.ctrlPresets.classList.toggle('hidden', stage.mode !== 'bebas');
         el.glassesCtaRow.classList.toggle('hidden', stage.mode === 'normal');
+        el.ctrlEye.classList.toggle('hidden', stage.mode === 'normal');
 
         if (stage.mode === 'miopia') {
           el.labelSphere.textContent = 'Ukuran Mata Minus (Miopia)';
@@ -2580,8 +2771,15 @@
           el.maxCylLabel.textContent = '0.00 D (Tanpa Silinder)';
         }
 
-        el.sliderSphere.value = String(state.sphere);
-        el.sliderCyl.value = String(state.cyl);
+        syncSliders();
+      }
+
+      function syncSliders() {
+        const e = state.eyes[editEye()];
+        el.sliderSphere.value = String(e.sphere);
+        el.sliderCyl.value = String(e.cyl);
+        el.sliderAxis.value = String(e.axis);
+        el.inputAxis.value = String(e.axis);
       }
 
       function renderStage() {
@@ -2618,9 +2816,11 @@
         const clamped = Math.max(0, Math.min(STAGES.length - 1, index));
         state.stageIndex = clamped;
         const st = STAGES[clamped];
-        state.sphere = st.defaultSphere;
-        state.cyl = st.defaultCyl;
-        state.axis = st.defaultAxis;
+        state.eyes.od = { sphere: st.defaultSphere, cyl: st.defaultCyl, axis: st.defaultAxis };
+        state.eyes.os = st.defaultOS
+          ? { sphere: st.defaultOS.sphere, cyl: st.defaultOS.cyl, axis: st.defaultOS.axis }
+          : { sphere: st.defaultSphere, cyl: st.defaultCyl, axis: st.defaultAxis };
+        state.target = st.defaultTarget || 'both';
         state.wearingGlasses = false;
         renderStage();
       }
@@ -2655,24 +2855,59 @@
         renderEyeDiagram();
       });
 
-      el.sliderSphere.addEventListener('input', function () {
-        state.sphere = parseFloat(el.sliderSphere.value);
+      function setForTarget(field, value) {
+        targetEyes().forEach(function (key) { state.eyes[key][field] = value; });
+        updateStatusAndLabels();
+        startSmoothAnimation();
+      }
+
+      el.eyeButtons.addEventListener('click', function (e) {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        state.target = btn.dataset.eye;
+        syncSliders();
         updateStatusAndLabels();
         startSmoothAnimation();
       });
 
+      el.sliderSphere.addEventListener('input', function () {
+        setForTarget('sphere', parseFloat(el.sliderSphere.value));
+      });
+
       el.sliderCyl.addEventListener('input', function () {
-        state.cyl = parseFloat(el.sliderCyl.value);
-        updateStatusAndLabels();
-        startSmoothAnimation();
+        setForTarget('cyl', parseFloat(el.sliderCyl.value));
       });
 
       el.axisButtons.addEventListener('click', function (e) {
         const btn = e.target.closest('.chip-btn');
         if (!btn) return;
-        state.axis = Number(btn.dataset.axis);
-        updateStatusAndLabels();
-        startSmoothAnimation();
+        setForTarget('axis', normalizeAxis(btn.dataset.axis));
+        el.inputAxis.value = String(state.eyes[editEye()].axis);
+      });
+
+      el.sliderAxis.addEventListener('input', function () {
+        setForTarget('axis', normalizeAxis(el.sliderAxis.value));
+        el.inputAxis.value = String(state.eyes[editEye()].axis);
+      });
+
+      // Kotak angka: terapkan saat angka valid diketik, rapikan saat selesai
+      el.inputAxis.addEventListener('input', function () {
+        const raw = el.inputAxis.value.trim();
+        if (raw === '' || !/^\d{1,3}$/.test(raw)) return;
+        const n = Number(raw);
+        if (n < 0 || n > 180) return;
+        setForTarget('axis', n);
+      });
+
+      el.inputAxis.addEventListener('change', function () {
+        const raw = el.inputAxis.value.trim();
+        const n = raw === '' ? state.eyes[editEye()].axis : normalizeAxis(raw);
+        el.inputAxis.value = String(n);
+        setForTarget('axis', n);
+      });
+
+      el.inputAxis.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') el.inputAxis.blur();
       });
 
       el.presetButtons.addEventListener('click', function (e) {
@@ -2680,12 +2915,10 @@
         if (!btn) return;
         const p = PRESETS[btn.dataset.preset];
         if (!p) return;
-        state.sphere = p.sphere;
-        state.cyl = p.cyl;
-        state.axis = p.axis;
+        state.eyes.od = { sphere: p.od.sphere, cyl: p.od.cyl, axis: p.od.axis };
+        state.eyes.os = { sphere: p.os.sphere, cyl: p.os.cyl, axis: p.os.axis };
         state.wearingGlasses = false;
-        el.sliderSphere.value = String(state.sphere);
-        el.sliderCyl.value = String(state.cyl);
+        syncSliders();
         updateStatusAndLabels();
         startSmoothAnimation();
       });
